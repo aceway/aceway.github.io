@@ -247,12 +247,18 @@ const qrcode = require('./vendor/qrcode-generator.js');
 // Scanning happens on a phone, so the code always encodes the iOS listing.
 // A dedicated campaign token separates scan installs from click installs.
 function qrTargetOf(app) {
+  // A reserved Apple ID can have a QR destination before the listing goes live.
+  if (!app.links?.ios) return app.links?.qr;
   const base = `https://apps.apple.com/app/id${app.id}`;
   const store = (app.links && app.links.ios) || '';
   const pt = (store.match(/[?&]pt=(\d+)/) || [])[1];
   const params = ['ct=apps.h53d.xyz-qr', 'mt=8'];
   if (pt) params.unshift(`pt=${pt}`);
   return `${base}?${params.join('&')}`;
+}
+
+function qrLabelOf(app) {
+  return app.links?.ios ? `QR code to install ${app.name} from the App Store` : `App Store QR code for ${app.name}`;
 }
 
 // Compact SVG: one path, horizontal runs merged, ~5 KB instead of ~18 KB.
@@ -284,8 +290,9 @@ function writeQrFiles() {
   fs.mkdirSync(dir, { recursive: true });
   let n = 0;
   for (const app of portfolio.apps) {
-    if (!app.links || !app.links.ios) continue;
-    const svg = qrSvg(qrTargetOf(app), `QR code to install ${app.name} from the App Store`).replace(' width="120" height="120"', '');
+    const target = qrTargetOf(app);
+    if (!target) continue;
+    const svg = qrSvg(target, qrLabelOf(app)).replace(' width="120" height="120"', '');
     fs.writeFileSync(path.join(dir, `${app.slug}.svg`), svg);
     n += 1;
   }
@@ -464,11 +471,15 @@ function prerenderDetail(template, app, ui, allApps) {
     html = html.replace('id="detailPreviewSticky"', `id="detailPreviewSticky" data-shape="${app.previewShape}"`);
   }
 
-  // Scan-to-install QR (desktop only via CSS; encoded at build time)
-  if (app.links && app.links.ios) {
-    const qrTarget = qrTargetOf(app);
+  const qrTarget = qrTargetOf(app);
+  if (qrTarget) {
     html = html.replace('id="qrLink" href="#"', `id="qrLink" href="${qrTarget}" aria-label="${escapeHtml(name)} on the App Store"`);
-    html = fillById(html, /<span id="qrCode"[^>]*>/, qrSvg(qrTarget, `QR code to install ${name} from the App Store`));
+    html = fillById(html, /<span id="qrCode"[^>]*>/, qrSvg(qrTarget, qrLabelOf(app)));
+    if (!app.links.ios) {
+      html = html.replace(/(id="qr(?:Link|Hint)"[^>]*?class=")hidden lg:block/g, '$1block')
+        .replace('SCAN TO INSTALL', 'APP STORE QR CODE')
+        .replace('Point your iPhone camera at the code.', 'Download available after release.');
+    }
   } else {
     html = html.replace('id="qrLink" href="#" class="hidden lg:block', 'id="qrLink" href="#" class="hidden');
     html = html.replace('id="qrHint" class="hidden lg:block', 'id="qrHint" class="hidden');
@@ -567,9 +578,9 @@ function prerenderIndex() {
     const appleImg = ui.appleIconIOS
       ? `<img src="assets/${ui.appleIconIOS}" width="120" height="40" class="h-8 w-auto object-contain select-none" alt="App Store">`
       : '<span class="text-[10px] font-bold bg-black text-white px-2 py-1 rounded">GET</span>';
-    // QR codes are scanned with an iPhone, so only apps with an iOS listing get one
-    const qrTrigger = app.slug && app.links && app.links.ios
-      ? `<a href="${storeLinkOf(app)}" class="qr-trigger hidden lg:block p-1.5 pb-1 bg-white rounded-lg border border-slate-200 hover:border-blue-400 transition" data-name="${escapeHtml(app.name)}" data-qr="assets/qr/${app.slug}.svg" title="Show a larger QR code to scan" aria-label="Show QR code for ${escapeHtml(app.name)}"><img src="assets/qr/${app.slug}.svg" alt="QR code to install ${escapeHtml(app.name)} from the App Store" width="90" height="90" loading="lazy" class="block w-[90px] h-[90px]"><span class="block mt-1 text-center font-mono font-bold text-[8px] tracking-wide text-slate-600">SCAN TO INSTALL</span></a>`
+    const qrHref = app.links?.ios || app.links?.qr;
+    const qrTrigger = app.slug && qrHref
+      ? `<a href="${qrHref}" class="qr-trigger ${app.links.ios ? 'hidden lg:block' : 'block'} p-1.5 pb-1 bg-white rounded-lg border border-slate-200 hover:border-blue-400 transition" data-name="${escapeHtml(app.name)}" data-qr="assets/qr/${app.slug}.svg" title="Show a larger QR code to scan" aria-label="Show QR code for ${escapeHtml(app.name)}"><img src="assets/qr/${app.slug}.svg" alt="${escapeHtml(qrLabelOf(app))}" width="90" height="90" loading="lazy" class="block w-[90px] h-[90px]"><span class="block mt-1 text-center font-mono font-bold text-[8px] tracking-wide text-slate-600">${app.links.ios ? 'SCAN TO INSTALL' : 'APP STORE QR CODE'}</span></a>`
       : '';
     return `
                 <div class="holo-card p-6 flex gap-6 items-start cursor-pointer mb-5 group">
