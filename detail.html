@@ -520,6 +520,7 @@
             "author": app.author || { "@type": "Person", "name": "Wei Ai" }
         };
         if (app.links?.policy) schemaData.privacyPolicy = `https://apps.h53d.xyz${app.links.policy}`;
+        if (app.links && !app.links.ios && !app.links.macos) delete schemaData.offers;
         if (app.links?.support) schemaData.softwareHelp = `https://apps.h53d.xyz${app.links.support}`;
         script.text = JSON.stringify(schemaData);
 
@@ -575,17 +576,16 @@
             }
         }
         
-        linkEl.href = targetLink;
-        if (targetIcon) {
-            badgeEl.src = `/assets/${targetIcon}`;
-            badgeEl.style.display = 'block';
-        } else {
-            badgeEl.style.display = 'none';
+        if (linkEl) {
+            linkEl.hidden = !targetLink;
+            if (targetLink) linkEl.href = targetLink;
+            if (targetIcon && badgeEl) badgeEl.src = `/assets/${targetIcon}`;
         }
 
         const appStoreLink = document.getElementById('appStoreLink');
 		if (appStoreLink) {
-        	appStoreLink.href = targetLink;
+            appStoreLink.hidden = !targetLink;
+            if (targetLink) appStoreLink.href = targetLink;
 		}
 
         const legalLinks = document.getElementById('legalLinks');

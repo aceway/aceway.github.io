@@ -300,7 +300,7 @@ function appSchema(app, canonicalHref) {
     operatingSystem: app.operatingSystem || 'iOS, iPadOS, macOS',
     applicationCategory: app.applicationCategory || 'UtilitiesApplication',
     url: canonicalHref,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    ...(storeLinkOf(app) ? { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}),
     description: app.desc,
     author: app.author || { '@type': 'Person', name: 'Wei Ai' }
   };
@@ -416,10 +416,16 @@ function prerenderDetail(template, app, ui, allApps) {
     `<picture><source srcset="${webpOf(assetBase + '/' + app.icon)}" type="image/webp"><img src="${assetBase}/${app.icon}" class="w-full h-full object-cover" width="120" height="120" alt="${escapeHtml(name)}"></picture>`
   );
 
-  html = html.split('id="detailLink" href="#"').join(`id="detailLink" href="${storeLink}"`);
-  html = html.split('id="appStoreLink" href="#"').join(`id="appStoreLink" href="${storeLink}"`);
-  if (badgeSrc) {
-    html = html.split('id="appleBadgeIcon" src=""').join(`id="appleBadgeIcon" src="${badgeSrc}"`);
+  if (storeLink) {
+    html = html.split('id="detailLink" href="#"').join(`id="detailLink" href="${storeLink}"`);
+    html = html.split('id="appStoreLink" href="#"').join(`id="appStoreLink" href="${storeLink}"`);
+    if (badgeSrc) html = html.split('id="appleBadgeIcon" src=""').join(`id="appleBadgeIcon" src="${badgeSrc}"`);
+  } else {
+    html = html.replace(/<a id="(?:detailLink|appStoreLink)"[^>]*>[\s\S]*?<\/a>/g, '');
+  }
+  if (app.links?.overview) {
+    html = fillById(html, /<div id="legalLinks"[^>]*>/,
+      `<a class="px-3 py-1.5 rounded-full border border-slate-200 text-blue-700 text-[10px] font-bold font-mono" href="${escapeHtml(app.links.overview)}">OVERVIEW</a>`);
   }
   if (app.links && (app.links.policy || app.links.support)) {
     html = html.split('id="legalLinks" class="hidden flex').join('id="legalLinks" class="flex');
@@ -551,6 +557,8 @@ function prerenderIndex() {
   }
 
   const cards = portfolio.apps.map((app) => {
+    const productPage = app.links?.overview || `/apps/${app.slug}/detail.html`;
+    const storeLink = storeLinkOf(app);
     const iconPath = app.icon ? `assets/${encodeURIComponent(app.name)}/${app.icon}` : null;
     const fallbackText = app.name ? app.name.substring(0, 2).toUpperCase() : 'AP';
     let iconLayer = `<div class="absolute inset-0 flex items-center justify-center z-0"><span class="text-slate-500 font-mono font-bold text-2xl select-none">${escapeHtml(fallbackText)}</span></div>`;
@@ -566,17 +574,16 @@ function prerenderIndex() {
     return `
                 <div class="holo-card p-6 flex gap-6 items-start cursor-pointer mb-5 group">
                   <div class="flex flex-col items-center gap-2 shrink-0">
-                    <div class="app-icon group-hover:shadow-lg group-hover:shadow-blue-500/20 transition-shadow duration-300">${iconLayer}</div>
-                    ${qrTrigger}
+                    <div class="app-icon group-hover:shadow-lg group-hover:shadow-blue-500/20 transition-shadow duration-300">${iconLayer}</div>${qrTrigger ? `\n                    ${qrTrigger}` : ''}
                   </div>
                   <div class="flex-1 min-w-0">
                     ${promoBadge}
                     <div class="flex justify-between items-start">
-                      <h4 class="text-xl font-bold text-slate-800 break-words group-hover:text-blue-600 transition-colors"><a href="/apps/${app.slug}/detail.html" class="detail-link" title="${escapeHtml(app.name)} — features, screenshots, and download">${escapeHtml(app.name)}</a></h4>
+                      <h4 class="text-xl font-bold text-slate-800 break-words group-hover:text-blue-600 transition-colors"><a href="${productPage}" class="detail-link" title="${escapeHtml(app.name)} — ${app.links?.overview ? 'product overview' : 'features, screenshots, and download'}">${escapeHtml(app.name)}</a></h4>
                     </div>
                     <p class="text-sm text-slate-500 mt-2 line-clamp-2 mb-5 leading-relaxed font-light">${escapeHtml(app.desc)}</p>
                     <div class="flex gap-3 items-center flex-wrap">
-                      <a href="${storeLinkOf(app)}" title="Download on the App Store" class="hover:opacity-70 transition-opacity transform active:scale-95">${appleImg}</a>
+                      ${storeLink ? `<a href="${storeLink}" title="Download on the App Store" class="hover:opacity-70 transition-opacity transform active:scale-95">${appleImg}</a>` : '<span class="text-xs text-slate-500">App Store release pending</span>'}
                       <a href="/apps/${app.slug}/detail.html" class="detail-link px-3 py-1.5 rounded-full border border-blue-100 text-blue-700 text-[10px] font-bold font-mono hover:bg-blue-50 transition flex items-center gap-1 group/btn bg-white/50">DETAILS <svg class="w-3 h-3 transform group-hover/btn:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
                     </div>
                   </div>
@@ -697,10 +704,11 @@ function writeReadme() {
   for (const app of portfolio.apps) {
     const what = (app.promotional || String(app.desc || '').split(/(?<=\.)\s/)[0] || '').replace(/\|/g, '/').trim();
     const links = [
+      app.links?.overview ? `[Overview](${DOMAIN}${app.links.overview})` : null,
       `[Details](${DOMAIN}/apps/${app.slug}/detail.html)`,
       app.links && app.links.policy ? `[Privacy](${DOMAIN}${app.links.policy})` : null,
       app.links && app.links.support ? `[Support](${DOMAIN}${app.links.support})` : null,
-      `[App Store](${storeLinkOf(app)})`
+      storeLinkOf(app) ? `[App Store](${storeLinkOf(app)})` : null
     ].filter(Boolean).join(' · ');
     lines.push(`| **${app.name}** | ${what} | ${links} |`);
   }
@@ -712,7 +720,7 @@ function writeReadme() {
   lines.push('node scripts/build-legal.js   # legal pages, detail pages, QR codes, sitemap inputs, llms.txt, 404');
   lines.push('bash scripts/build-css.sh     # compile assets/tailwind.css (needed after adding Tailwind classes)');
   lines.push('node scripts/optimize-images.js  # regenerate WebP variants');
-  lines.push('node update_sitemap.js        # refresh sitemap.xml');
+  lines.push('node scripts/build-sitemap.js # refresh sitemap.xml and sitemap.txt');
   lines.push('```');
   lines.push('');
   lines.push(`Developed by Wei Ai · [Foowei](https://foowei.com/) · [YouTube](https://www.youtube.com/@aceway-AI) · [X](https://x.com/aceway2024)`);
@@ -741,7 +749,7 @@ function writeLlmsTxt() {
     '',
     'Notes:',
     '',
-    '- The apps cover two areas: CAD and 3D (STEP, IGES, JT, DXF, STL and other mesh formats) and on-device AI tools for images and spreadsheets.',
+    '- The apps cover fluid simulation, CAD and 3D formats (STEP, IGES, JT, DXF, STL), and on-device tools for images and spreadsheets.',
     '- Every app has a detail page, a privacy policy, and a support page on this site; the App Store links below are the official listings.',
     '- These pages replace the older per-app sites on h53d.github.io, which now redirect here.',
     '',
@@ -756,6 +764,7 @@ function writeLlmsTxt() {
   lines.push('## App Store listings');
   lines.push('');
   for (const app of portfolio.apps) {
+    if (!storeLinkOf(app)) continue;
     lines.push(`- [${app.name} on the App Store](${storeLinkOf(app)}): Official listing for iPhone, iPad, and Mac where available.`);
   }
 
@@ -763,6 +772,7 @@ function writeLlmsTxt() {
   lines.push('## Optional');
   lines.push('');
   for (const app of portfolio.apps) {
+    if (app.links?.overview) lines.push(`- [${app.name} overview](${DOMAIN}${app.links.overview}): Product introduction and supported use cases.`);
     if (app.links && app.links.policy) {
       lines.push(`- [${app.name} privacy policy](${DOMAIN}${app.links.policy}): How ${app.name} handles files and data on device.`);
     }

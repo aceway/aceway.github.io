@@ -9,6 +9,7 @@ This repository is the source of that site: a static portfolio with a detail, pr
 | App | What it does | Pages |
 | --- | --- | --- |
 | **STEP Reviewer** | 100MB+ STEP · 1M+ Facets | [Details](https://apps.h53d.xyz/apps/step-reviewer/detail.html) · [Privacy](https://apps.h53d.xyz/apps/step-reviewer/policy.html) · [Support](https://apps.h53d.xyz/apps/step-reviewer/support.html) · [App Store](https://apps.apple.com/us/app/id6791591460?pt=129278145&ct=apps.h53d.xyz&mt=8) |
+| **nsFlux** | Classic Fluid Flow Simulation | [Overview](https://apps.h53d.xyz/apps/nsflux/) · [Details](https://apps.h53d.xyz/apps/nsflux/detail.html) · [Privacy](https://apps.h53d.xyz/apps/nsflux/policy.html) · [Support](https://apps.h53d.xyz/apps/nsflux/support.html) |
 | **Local 3D Model Converter** | Select. Convert. Save. | [Details](https://apps.h53d.xyz/apps/local-3d-model-converter/detail.html) · [Privacy](https://apps.h53d.xyz/apps/local-3d-model-converter/policy.html) · [Support](https://apps.h53d.xyz/apps/local-3d-model-converter/support.html) · [App Store](https://apps.apple.com/us/app/id6815480133?ct=apps.h53d.xyz&mt=8) |
 | **JT File Viewer** | Open JT files offline on Apple devices. | [Details](https://apps.h53d.xyz/apps/jt-file-viewer/detail.html) · [Privacy](https://apps.h53d.xyz/apps/jt-file-viewer/policy.html) · [Support](https://apps.h53d.xyz/apps/jt-file-viewer/support.html) · [App Store](https://apps.apple.com/us/app/jt-file-viewer/id6786113990?pt=129278145&ct=apps.h53d.xyz&mt=8) |
 | **ForgeShape** | STL, STEP check and convert on device. | [Details](https://apps.h53d.xyz/apps/forgeshape/detail.html) · [Privacy](https://apps.h53d.xyz/apps/forgeshape/policy.html) · [Support](https://apps.h53d.xyz/apps/forgeshape/support.html) · [App Store](https://apps.apple.com/us/app/id6801400880?pt=129278145&ct=apps.h53d.xyz&mt=8) |
@@ -31,7 +32,7 @@ This repository is the source of that site: a static portfolio with a detail, pr
 node scripts/build-legal.js   # legal pages, detail pages, QR codes, sitemap inputs, llms.txt, 404
 bash scripts/build-css.sh     # compile assets/tailwind.css (needed after adding Tailwind classes)
 node scripts/optimize-images.js  # regenerate WebP variants
-node update_sitemap.js        # refresh sitemap.xml
+node scripts/build-sitemap.js # refresh sitemap.xml and sitemap.txt
 ```
 
 Developed by Wei Ai · [Foowei](https://foowei.com/) · [YouTube](https://www.youtube.com/@aceway-AI) · [X](https://x.com/aceway2024)

@@ -158,6 +158,15 @@
       "assetDir": "Local 3D Model Converter",
       "icon": "icon.png",
       "listed": true
+    },
+    {
+      "slug": "nsflux",
+      "name": "nsFlux",
+      "id": "6828496954",
+      "source": "legal/sources/nsflux",
+      "assetDir": "nsFlux",
+      "icon": "icon.png",
+      "listed": true
     }
   ]
 }

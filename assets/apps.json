@@ -60,6 +60,52 @@
       }
     },
     {
+      "id": "6828496954",
+      "name": "nsFlux",
+      "slug": "nsflux",
+      "desc": "Explore three classic fluid flows on Mac, iPhone, or iPad. Change a wall speed, follow vortices behind a cylinder, or move a slice through a square duct. Meshing and solving take place on your device.",
+      "promotional": "Classic Fluid Flow Simulation",
+      "metaDescription": "Explore Couette shear flow, cylinder wakes, and square-duct flow on Mac, iPhone, and iPad. Mesh and solve on device, then inspect velocity, pressure, and particle motion.",
+      "operatingSystem": "macOS 26 or later (Apple silicon), iOS 26 or later, iPadOS 26 or later",
+      "applicationCategory": "UtilitiesApplication",
+      "icon": "icon.png",
+      "screenshots": [
+        "screen.jpg",
+        "screen1.jpg",
+        "screen2.jpg",
+        "screen3.jpg",
+        "screen4.jpg"
+      ],
+      "links": {
+        "overview": "/apps/nsflux/",
+        "detail": "/apps/nsflux/detail.html",
+        "policy": "/apps/nsflux/policy.html",
+        "support": "/apps/nsflux/support.html"
+      },
+      "features": [
+        "Parallel plates: change the gap, wall speeds, or fluid properties and inspect the resulting velocity and pressure near steady state.",
+        "Cylinder wake: play the built-in preview spanning 45 seconds of simulated time, or run a separate project with your own supported settings. Complete runs retain their field and force histories.",
+        "Square duct: scale the square cross-section and fluid properties together at a fixed Reynolds number. Inspect speed, velocity components, or relative pressure on a movable slice.",
+        "Place a probe to read a point value. In plate and duct cases, animate particles through the saved velocity field.",
+        "Reopen a result with the inputs used to calculate it. Later edits to the project leave that record intact.",
+        "Run the plate case and read saved results for free. Additional case calculations and Mac comparison or export features require the corresponding in-app access."
+      ],
+      "audience": [
+        "Fluid mechanics students",
+        "Educators",
+        "Simulation enthusiasts",
+        "Engineers exploring benchmark cases"
+      ],
+      "knowledge": {
+        "title": "What does a moving particle show?",
+        "content": "In the plate and duct cases, particle paths trace the velocity field of a saved solution. Changing the contour from speed to pressure changes the colors, not the paths. The animation helps you read the field; it does not simulate the fluid starting from rest."
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "foowei.com"
+      }
+    },
+    {
       "id": "6815480133",
       "name": "Local 3D Model Converter",
       "desc": "Convert 3D mesh models locally on iPhone, iPad, and Mac. Work with a single file, a batch, or an entire folder, and monitor folders on Mac for new or changed models. Geometry stays on your device, with no account or model uploads.",

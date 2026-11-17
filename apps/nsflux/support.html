@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- generated from legal/sources/nsflux/support.html sha256:9d34ad3c35ba32af3a0edd2f994864faa8bde49b59025d7f86b0bf54cf2d66d8 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>nsFlux — Support</title>
+  <meta name="description" content="Help with nsFlux case setup, local mesh and solve requirements, cylinder previews, result interpretation, optional features, and contacting support.">
+  <link rel="canonical" href="https://apps.h53d.xyz/apps/nsflux/support.html">
+  <link rel="icon" type="image/png" href="/assets/nsFlux/icon.png">
+  <link rel="apple-touch-icon" href="/assets/nsFlux/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="nsFlux — Support">
+  <meta property="og:description" content="Help with nsFlux case setup, local mesh and solve requirements, cylinder previews, result interpretation, optional features, and contacting support.">
+  <meta property="og:url" content="https://apps.h53d.xyz/apps/nsflux/support.html">
+  <meta property="og:image" content="https://apps.h53d.xyz/assets/nsFlux/icon.png">
+  <link rel="stylesheet" href="/legal/docs.css">
+    <style>:root { --app-icon: url("/assets/nsFlux/icon.png"); }</style>
+  <link rel="stylesheet" href="/apps/nsflux/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page-shell">
+    <header class="top-bar">
+      <a class="top-bar-brand" href="/apps/nsflux/"><span class="top-bar-icon" aria-hidden="true"></span><span class="top-bar-title">nsFlux</span></a>
+      <a href="/">All apps by Wei Ai</a>
+    </header>
+    <main id="content">
+      <header class="hero">
+        <div class="hero-icon" aria-hidden="true"></div>
+        <p class="section-group-title">Workflow and troubleshooting</p>
+        <h1 class="page-title">nsFlux Support</h1>
+        <p class="page-subtitle">Start a case, understand a saved result, or get help with a calculation.</p>
+      </header>
+      <nav class="product-nav" aria-label="nsFlux pages">
+          <a href="/apps/nsflux/">Overview</a>
+          <a href="detail.html">Features &amp; screenshots</a>
+          <a href="policy.html">Policy</a>
+          <span aria-current="page">Support</span>
+      </nav>
+      <section class="quick-answer" aria-labelledby="first-run">
+        <h2 class="quick-answer-label" id="first-run">Your first run: parallel plates</h2>
+        <p>Create a parallel-plate shear flow (Couette) project. Set the plate spacing and wall speeds within the displayed limits. Generate a mesh, check the solve requirements, and run. Open the result and inspect the velocity near the two walls. To compare settings, change one wall speed and save a new run.</p>
+      </section>
+      <section class="section-group" aria-labelledby="help">
+        <h2 class="section-group-title" id="help">Working with cases</h2>
+        <div class="group-card">
+          <section class="group-item">
+            <h3 class="section-heading">Why can’t I start a solve?</h3>
+            <p>Check the case’s supported input range and the mesh status. If you changed the geometry, generate a mesh for the new settings before trying again. If a run reaches a device resource limit, try a coarser available mesh. Use the status recorded with that run to distinguish a completed result from an incomplete one.</p>
+          </section>
+          <section class="group-item">
+            <h3 class="section-heading">Why doesn’t the cylinder preview change?</h3>
+            <p>The preview is a fixed recording of a precomputed 0–45 second flow history. That interval is physical time in the simulation. To see the effect of new inputs, create a cylinder project, mesh and solve it, then select its saved result for playback.</p>
+          </section>
+          <section class="group-item">
+            <h3 class="section-heading">Why do the duct dimensions change together?</h3>
+            <p>This case keeps the cross-section square, the length at twice the side length, and the Reynolds number fixed. The related settings scale together. You cannot prescribe duct length, flow rate, and pressure drop independently.</p>
+          </section>
+          <section class="group-item">
+            <h3 class="section-heading">How should I interpret an animation or a passed check?</h3>
+            <p>In the plate and duct cases, particles trace a saved velocity field; they do not show a new transient solve. A passed check concerns the numerical result, not the performance of real equipment. Refer to the <a href="policy.html#simulation-disclaimer">simulation disclaimer</a> before comparing the result with a physical experiment.</p>
+          </section>
+          <section class="group-item">
+            <h3 class="section-heading">Which features need additional access?</h3>
+            <p>Couette calculations and basic access to saved projects and results are free. Square-duct and cylinder calculations require their respective unlocks or Pro access. Result comparison and comparison export are Mac features. Use the app’s store to see available options or restore a previous purchase.</p>
+          </section>
+        </div>
+      </section>
+      <section class="group-card group-item" id="contact">
+        <h2 class="section-heading">Contact the developer</h2>
+        <p>Email <a href="mailto:iuway@foowei.com?subject=nsFlux%20support">iuway@foowei.com</a> or choose Email Feedback in the app. Include your device, operating system and app versions, case name, mesh setting, and the exact status or error message. A short description of what you expected and what happened is usually enough to start. Send files only if needed; remove confidential information first.</p>
+      </section>
+    </main>
+    <footer id="appBacklink" class="page-footer">
+      <p>© 2026 foowei.com · <a href="/apps/nsflux/">nsFlux overview</a> · <a href="/">All apps</a></p>
+    </footer>
+  </div>
+</body>
+</html>

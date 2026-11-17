@@ -279,5 +279,23 @@
       "q": "Are my models uploaded?",
       "a": "Conversion and preview run locally with no account, tracking, or model uploads to the developer. Cloud-backed input files, App Store purchases and restoration, and sharing to online destinations may require a connection."
     }
+  ],
+  "nsflux": [
+    {
+      "q": "Can I solve flow around my own CAD model?",
+      "a": "Not in the current version. Projects start from one of three built-in cases, each with a defined geometry and a supported range of inputs. We will consider adding support for importing your own CAD model and simulating flow around it in a future release."
+    },
+    {
+      "q": "Why does the cylinder preview stay the same after an edit?",
+      "a": "The bundled preview is a precomputed record. Create a cylinder project and run it to see the effect of supported changes. The 45 seconds shown are simulated time, not the time your device needs to solve."
+    },
+    {
+      "q": "Can I use a completed simulation to set a production parameter?",
+      "a": "No. Results are theoretical estimates for reference only. Numerical checks do not establish real-world performance. Compare predictions with physical tests under representative conditions; experimental findings take precedence."
+    },
+    {
+      "q": "Which devices can run nsFlux?",
+      "a": "Use a Mac with Apple silicon and macOS 26 or later, an iPhone with iOS 26 or later, or an iPad with iPadOS 26 or later. Available mesh settings and solve time depend on device resources."
+    }
   ]
 }

@@ -4,13 +4,14 @@
 
 Notes:
 
-- The apps cover two areas: CAD and 3D (STEP, IGES, JT, DXF, STL and other mesh formats) and on-device AI tools for images and spreadsheets.
+- The apps cover fluid simulation, CAD and 3D formats (STEP, IGES, JT, DXF, STL), and on-device tools for images and spreadsheets.
 - Every app has a detail page, a privacy policy, and a support page on this site; the App Store links below are the official listings.
 - These pages replace the older per-app sites on h53d.github.io, which now redirect here.
 
 ## Apps
 
 - [STEP Reviewer](https://apps.h53d.xyz/apps/step-reviewer/detail.html): 100MB+ STEP · 1M+ Facets — Built for CAD review: STEP files in the hundreds of MB and faceted models above 1 million triangles, plus measurement, cross sections, PMI, and mesh export.
+- [nsFlux](https://apps.h53d.xyz/apps/nsflux/detail.html): Classic Fluid Flow Simulation — Explore three classic fluid flows on Mac, iPhone, or iPad.
 - [Local 3D Model Converter](https://apps.h53d.xyz/apps/local-3d-model-converter/detail.html): Select. Convert. Save — Convert 3D mesh models locally on iPhone, iPad, and Mac.
 - [JT File Viewer](https://apps.h53d.xyz/apps/jt-file-viewer/detail.html): Open JT files offline on Apple devices — JT File Viewer is a native Apple app for opening and reviewing JT (.jt) files on macOS, iPhone, iPad, and Apple Vision Pro.
 - [ForgeShape](https://apps.h53d.xyz/apps/forgeshape/detail.html): STL, STEP check and convert on device — ForgeShape opens STL, STEP, IGES, OBJ, GLB, and 3MF models on your device, finds what blocks printing — open edges, wrong normals, thin walls, overhangs — repairs it, and exports STL or 3MF for your slicer.
@@ -50,6 +51,9 @@ Notes:
 
 - [STEP Reviewer privacy policy](https://apps.h53d.xyz/apps/step-reviewer/policy.html): How STEP Reviewer handles files and data on device.
 - [STEP Reviewer support](https://apps.h53d.xyz/apps/step-reviewer/support.html): Supported formats, usage notes, and troubleshooting.
+- [nsFlux overview](https://apps.h53d.xyz/apps/nsflux/): Product introduction and supported use cases.
+- [nsFlux privacy policy](https://apps.h53d.xyz/apps/nsflux/policy.html): How nsFlux handles files and data on device.
+- [nsFlux support](https://apps.h53d.xyz/apps/nsflux/support.html): Supported formats, usage notes, and troubleshooting.
 - [Local 3D Model Converter privacy policy](https://apps.h53d.xyz/apps/local-3d-model-converter/policy.html): How Local 3D Model Converter handles files and data on device.
 - [Local 3D Model Converter support](https://apps.h53d.xyz/apps/local-3d-model-converter/support.html): Supported formats, usage notes, and troubleshooting.
 - [JT File Viewer privacy policy](https://apps.h53d.xyz/apps/jt-file-viewer/policy.html): How JT File Viewer handles files and data on device.

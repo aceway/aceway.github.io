@@ -1,0 +1,28 @@
+:root { --app-icon: url("/assets/nsFlux/icon.webp"); }
+
+.product-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 20px;
+}
+.product-nav > * {
+  padding: 8px 13px;
+  border-radius: var(--radius-capsule);
+  font-size: 14px;
+  font-weight: 600;
+}
+.product-nav [aria-current="page"] {
+  color: var(--text-label);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-elevated);
+}
+.hero .section-group-title { margin-left: 0; }
+.flow-figure { margin: 0 0 22px; }
+.flow-figure img { display: block; width: 100%; height: auto; }
+.flow-figure figcaption { padding: 12px 18px; }
+.quick-answer p + p { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .page-shell { animation: none; }
+}
