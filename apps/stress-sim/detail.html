@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>StressSim — Linear static structural analysis | Wei Ai</title>
+  <meta name="description" content="Estimate how a solid part deforms under a static load. StressSim calculates displacement, stress and support reactions on your Mac, iPad or iPhone using linear elastic finite element analysis.">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="StressSim">
+  <meta property="og:description" content="Estimate how a solid part deforms under a static load. StressSim calculates displacement, stress and support reactions on your Mac, iPad or iPhone using linear elastic finite element analysis.">
+  <meta property="og:image" content="https://apps.h53d.xyz/assets/StressSim/displacement-mac.jpg">
+  <meta name="twitter:title" content="StressSim">
+  <meta name="twitter:image" content="https://apps.h53d.xyz/assets/StressSim/displacement-mac.jpg">
+  <meta property="og:url" content="https://apps.h53d.xyz/apps/stress-sim/detail.html">
+  <link rel="canonical" href="https://apps.h53d.xyz/apps/stress-sim/detail.html">
+  <link rel="icon" type="image/png" href="/assets/StressSim/icon.png">
+  <link rel="apple-touch-icon" href="/assets/StressSim/icon.png">
+  <script id="dynamic-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StressSim","operatingSystem":"macOS, iPadOS, iOS","applicationCategory":"UtilitiesApplication","url":"https://apps.h53d.xyz/apps/stress-sim/detail.html","description":"Estimate how a solid part deforms under a static load. StressSim calculates displacement, stress and support reactions on your Mac, iPad or iPhone using linear elastic finite element analysis.","author":{"@type":"Person","name":"Wei Ai"},"privacyPolicy":"https://apps.h53d.xyz/apps/stress-sim/policy.html","softwareHelp":"https://apps.h53d.xyz/apps/stress-sim/support.html"}</script>
+  <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps by Wei Ai","item":"https://apps.h53d.xyz/"},{"@type":"ListItem","position":2,"name":"StressSim","item":"https://apps.h53d.xyz/apps/stress-sim/detail.html"}]}</script>
+  <link rel="stylesheet" href="/assets/yt-embed.css" media="print" onload="this.media=&quot;all&quot;">
+  <noscript><link rel="stylesheet" href="/assets/yt-embed.css"></noscript>
+
+  <!-- Fonts -->
+  <noscript></noscript>
+  
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="stylesheet" href="/assets/tailwind.css">
+  
+
+  <!-- GSAP -->
+  <script src="/assets/gsap.min.js"></script>
+  <link rel="stylesheet" href="/assets/app-preview.css">
+  <script src="/assets/app-preview.js"></script>
+
+  <!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-18BJ8L26CB"></script>
+  <script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-18BJ8L26CB');
+  </script>
+  <style>
+    html { overflow-y: scroll; }
+
+    body { 
+      background-color: #f8fafc; 
+      color: #1e293b; 
+      overflow-x: hidden; 
+    }
+    
+    #page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Backgrounds */
+    .bg-grid-pattern {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+        background-size: 40px 40px; opacity: 0.4; z-index: -2; pointer-events: none;
+    }
+    .ambient-light {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        overflow: hidden; z-index: -1; pointer-events: none;
+    }
+    .blob { position: absolute; filter: blur(80px); opacity: 0.6; animation: blob 10s infinite ease-in-out; }
+    .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #a855f7; }
+    .blob-2 { top: 20%; right: -10%; width: 400px; height: 400px; background: #3b82f6; animation-delay: 2s; }
+
+    /* Glass UI */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        border-radius: 24px;
+    }
+
+    .feature-card {
+        background: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 16px; padding: 16px; transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: #3b82f6;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.15);
+    }
+
+    .knowledge-gradient {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        border-left: 4px solid #3b82f6;
+    }
+
+    .app-icon-lg { 
+      width: 120px; height: 120px; border-radius: 28px; 
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15); 
+      overflow: hidden; background: #f1f5f9; position: relative; flex-shrink: 0;
+    }
+
+    .phone-mock-static { 
+      width: 280px; height: 580px; border-radius: 48px; 
+      background: #0f172a; box-shadow: 0 20px 50px -15px rgba(0,0,0,0.3); 
+      position: relative; padding: 12px; border: 4px solid #334155; margin: 0 auto;
+    }
+    .phone-screen { width: 100%; height: 100%; background: #000; border-radius: 36px; overflow: hidden; position: relative; }
+    
+    .slider-btn {
+        position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px;
+        background: #1e293b; backdrop-filter: blur(8px);
+        border: 2px solid #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+        border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; transition: all 0.3s;
+        z-index: 30; opacity: 0; pointer-events: none;
+    }
+    .phone-mock-static .slider-btn.active { opacity: 1; pointer-events: auto; }
+    .slider-btn:hover { background: rgba(37, 99, 235, 0.92); border-color: #fff; scale: 1.1; }
+    .slider-btn.left { left: 10px; }
+    .slider-btn.right { right: 10px; }
+    .slider-dots { position: absolute; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; z-index: 30; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: all 0.3s; cursor: pointer; }
+    .dot:hover { transform: scale(1.2); background: rgba(255,255,255,0.6); }
+    .dot.active { background: #3b82f6; width: 20px; border-radius: 100px; }
+
+    .spinner { width: 40px; height: 40px; border: 3px solid #cbd5e1; border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; margin: 50px auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+
+    /* ===== Mac previews (see applyPreviewShape) ===== */
+    [data-shape="mac"] .phone-mock-static, [data-shape="landscape"] .phone-mock-static {
+      width: min(440px, 100%); height: auto; aspect-ratio: 16 / 10;
+      margin: 0 auto; padding: 0;
+    }
+    [data-shape] .phone-mock-static .mock-notch { display: none; }
+    [data-shape] .preview-dash { display: none; }
+    [data-shape="landscape"] .phone-mock-static {
+      border: 0; border-radius: 14px; background: #0f172a;
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.3);
+    }
+    [data-shape="landscape"] .phone-mock-static .phone-screen { border-radius: 14px; }
+    [data-shape="mac"] .phone-mock-static {
+      width: min(420px, 88%);
+      border: 10px solid #1f2937; border-bottom-width: 14px;
+      border-radius: 16px 16px 6px 6px; background: #1f2937;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.45);
+      margin-bottom: 34px;
+    }
+    [data-shape="mac"] .phone-mock-static .phone-screen { border-radius: 3px; }
+    [data-shape="mac"] .phone-mock-static::after {
+      content: ""; position: absolute; left: -7%; right: -7%; bottom: -30px; height: 16px;
+      background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===== Dual sticky panels (lg only) =====
+       Left: app info scrolls inside its own panel.
+       Right: the sticky preview column is height-capped and scrollable,
+       so the wide video below the phone stays reachable on short screens. */
+    @media (min-width: 1024px) {
+      #detailInfoCol {
+        position: sticky;
+        top: 5rem; /* matches the right column's top-20 */
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      #detailPreviewSticky {
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+      }
+      /* Auto-hiding scrollbars: invisible until the panel is hovered */
+      #detailInfoCol::-webkit-scrollbar,
+      #detailPreviewSticky::-webkit-scrollbar { width: 8px; }
+      #detailInfoCol::-webkit-scrollbar-track,
+      #detailPreviewSticky::-webkit-scrollbar-track { background: transparent; }
+      #detailInfoCol::-webkit-scrollbar-thumb,
+      #detailPreviewSticky::-webkit-scrollbar-thumb {
+        background: transparent;
+        border-radius: 8px;
+      }
+      #detailInfoCol:hover::-webkit-scrollbar-thumb,
+      #detailPreviewSticky:hover::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.35);
+      }
+      #detailInfoCol::-webkit-scrollbar-thumb:hover,
+      #detailPreviewSticky::-webkit-scrollbar-thumb:hover {
+        background: rgba(59, 130, 246, 0.5);
+      }
+      #detailInfoCol,
+      #detailPreviewSticky {
+        scrollbar-width: thin;               /* Firefox */
+        scrollbar-color: transparent transparent;
+      }
+      #detailInfoCol:hover,
+      #detailPreviewSticky:hover {
+        scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      #page-wrapper { opacity: 1 !important; }
+      #mainContent { display: block !important; }
+      #loader { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="antialiased font-sans selection:bg-neonBlue selection:text-white">
+
+  <div class="bg-grid-pattern"></div>
+  <div class="ambient-light">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+  </div>
+
+  <div id="page-wrapper" style="opacity: 0;">
+
+      <header class="sticky top-0 z-50 glass-nav">
+        <div class="max-w-6xl mx-auto px-6 py-1 flex items-center justify-between">
+          <a href="/index.html" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
+            <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span class="font-mono text-sm font-bold tracking-wide">BACK</span>
+          </a>
+          <nav aria-label="Breadcrumb" class="hidden sm:block text-[11px] font-mono text-slate-500">
+            <ol class="flex items-center gap-1.5">
+              <li><a href="/index.html" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
+              <li aria-hidden="true" class="text-slate-500">/</li>
+              <li id="crumbName" class="text-slate-600 font-semibold" aria-current="page">StressSim</li>
+            </ol>
+          </nav>
+        </div>
+      </header>
+
+      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur">
+          <div class="text-center">
+              <div class="spinner mb-4"></div>
+              <div class="font-mono text-xs text-slate-500">INITIALIZING DATA...</div>
+          </div>
+      </div>
+
+      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow hidden">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Left Column -->
+            <div class="lg:col-span-7 space-y-10" id="detailInfoCol" tabindex="0">
+                <div class="flex flex-col sm:flex-row gap-6 items-start">
+                    <div class="flex flex-col items-center gap-4 shrink-0">
+                        <div id="detailIcon" class="app-icon-lg"><picture><source srcset="/assets/StressSim/icon.webp" type="image/webp"><img src="/assets/StressSim/icon.png" class="w-full h-full object-cover" width="120" height="120" alt="StressSim"></picture></div>
+                        <a id="qrLink" href="#" class="hidden p-2 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <span id="qrCode" class="block w-[120px] h-[120px]"></span>
+                        </a>
+                        <div id="qrHint" class="hidden w-[138px] -mt-2 text-center text-[10px] text-slate-500 leading-tight">
+                            <span class="block font-mono font-bold text-slate-600 tracking-wide mb-0.5">SCAN TO INSTALL</span>
+                            Point your iPhone camera at the code.
+                        </div>
+                    </div>
+                    <div class="flex-1 pt-2">
+                        <div id="detailPromo" class="inline-block px-3 py-1 mb-2 rounded-full border border-purple-200 bg-purple-50 text-purple-600 text-[10px] font-mono tracking-widest uppercase">Linear static structural analysis</div>
+                        <h1 id="detailTitle" class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-3">StressSim</h1>
+                        <p id="detailDesc" class="text-lg text-slate-600 leading-relaxed font-light">Estimate how a solid part deforms under a static load. StressSim calculates displacement, stress and support reactions on your Mac, iPad or iPhone using linear elastic finite element analysis.</p>
+                        
+                        <div class="mt-6 flex items-center gap-4 flex-wrap">
+                            
+                            <div id="legalLinks" class="flex gap-2"><a class="px-3 py-1.5 rounded-full border border-slate-200 text-blue-700 text-[10px] font-bold font-mono" href="/apps/stress-sim/">OVERVIEW</a>
+                                <a id="policyLink" href="/apps/stress-sim/policy.html" class="px-3 py-1.5 rounded-full border border-slate-200 text-slate-600 text-[10px] font-bold font-mono hover:bg-slate-100 hover:text-blue-600 transition bg-white/50">PRIVACY</a>
+                                <a id="supportLink" href="/apps/stress-sim/support.html" class="px-3 py-1.5 rounded-full border border-slate-200 text-slate-600 text-[10px] font-bold font-mono hover:bg-slate-100 hover:text-blue-600 transition bg-white/50">SUPPORT</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-px bg-slate-200 w-full"></div>
+
+                <div id="knowledgeSection" class="glass-panel p-8 knowledge-gradient relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-400 rounded-full opacity-10 blur-2xl group-hover:opacity-20 transition-opacity"></div>
+                    <h3 class="text-sm font-bold text-blue-600 font-mono mb-3 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        DOMAIN INSIGHT
+                    </h3>
+                    <h2 id="knowledgeTitle" class="text-xl font-bold text-slate-800 mb-3">What can this result tell me?</h2>
+                    <p id="knowledgeContent" class="text-slate-600 leading-relaxed text-sm text-justify">Use results for reference only. A completed solve does not establish a safe working load. Manufacturing, certification and safety decisions require independent engineering assessment and representative physical tests.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-teal-400 rounded-full"></span>
+                        CORE FEATURES
+                    </h3>
+                    <div id="featureGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="feature-card flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-700 leading-relaxed">Explore four built-in examples, including a plain and a ribbed angle bracket under the same load.</span>
+                        </div>
+                        <div class="feature-card flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-700 leading-relaxed">On Mac, start with a supported closed, single-solid STEP model, supported STL geometry or a Gmsh 4.1 ASCII tetrahedral mesh. Check the length unit before defining the load case.</span>
+                        </div>
+                        <div class="feature-card flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-700 leading-relaxed">Set Young’s modulus and Poisson’s ratio, select the supported and loaded faces, and solve the static load case. Inspect displacement, von Mises stress and support reactions.</span>
+                        </div>
+                        <div class="feature-card flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-700 leading-relaxed">Compare two design versions under the same load case on Mac. On iPhone or iPad, run smaller supported cases in the foreground or open a saved result for offline review.</span>
+                        </div>
+                        <div class="feature-card flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-700 leading-relaxed">Examples and project saving are free. Analysis of your own models, Mac comparison reports, PNG sharing and .ssresult file exchange have separate unlocks. An active Pro subscription includes all four.</span>
+                        </div></div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-purple-400 rounded-full"></span>
+                        DESIGNED FOR
+                    </h3>
+                    <div id="audienceContainer" class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs text-slate-600 font-medium">Engineering students</span><span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs text-slate-600 font-medium">Mechanical designers</span><span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs text-slate-600 font-medium">FEA educators</span></div>
+                </div>
+
+                <div id="faqSection" hidden>
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-amber-400 rounded-full"></span>
+                        QUESTIONS
+                    </h3>
+                    <div id="faqList" class="space-y-3"></div>
+                </div>
+
+                <div id="relatedSection">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-blue-400 rounded-full"></span>
+                        MORE APPS
+                    </h3>
+                    <div id="relatedApps" class="flex flex-wrap gap-2"><a href="/apps/step-reviewer/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">STEP Reviewer</a><a href="/apps/nsflux/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">nsFlux</a><a href="/apps/local-3d-model-converter/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">Local 3D Model Converter</a><a href="/apps/jt-file-viewer/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">JT File Viewer</a><a href="/apps/forgeshape/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">ForgeShape</a><a href="/apps/step-file-viewer/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">STEP File Viewer</a><a href="/apps/3d-model-viewer/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">3D Model Viewer</a><a href="/apps/dxf-assistant/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">DXF Assistant</a><a href="/apps/stl-to-step-assistant/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">STL to STEP Assistant</a><a href="/apps/numisgallery/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">NumisGallery</a><a href="/apps/shine3d/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">Shine3D</a><a href="/apps/p2v-converter/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">P2V Converter</a><a href="/apps/sheetcollector/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">SheetCollector</a><a href="/apps/pcai-photo-retouch/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">pcAI Photo Retouch</a><a href="/apps/cutoutcraft/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">CutoutCraft</a><a href="/apps/shareguard/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">ShareGuard</a><a href="/apps/baudhub/detail.html" class="px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition">BaudHub</a></div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="lg:col-span-5 relative">
+                <div class="sticky top-20" id="detailPreviewSticky" data-shape="landscape" tabindex="0">
+                    <div class="preview-pair" id="previewPair">
+                        <div class="phone-mock-static">
+                            <div class="mock-notch absolute top-0 left-1/2 -translate-x-1/2 w-[90px] h-[24px] bg-black rounded-b-xl z-20"></div>
+                            <div class="phone-screen relative bg-black overflow-hidden">
+                                <div id="sliderContainer" class="absolute inset-0 w-full h-full"><picture><source srcset="/assets/StressSim/displacement-mac.webp" type="image/webp"><img src="/assets/StressSim/displacement-mac.jpg" alt="StressSim screenshot" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:15;"></picture></div>
+                                <div id="prevBtn" class="slider-btn left z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+                                <div id="nextBtn" class="slider-btn right z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+                                <div id="dotsContainer" class="slider-dots z-20"></div>
+                                <div id="screenPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
+                                    <span class="text-4xl mb-2">📱</span>
+                                    <span class="text-sm font-mono">NO PREVIEW</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="ytShortSlot" class="yt-slot yt-slot-short" hidden></div>
+                    </div>
+                    <div id="ytWideSlot" class="yt-slot yt-slot-wide preview-column-yt" hidden></div>
+                    <div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[620px] border border-dashed border-slate-300 rounded-[60px] preview-dash"></div>
+                </div>
+                <div class="text-center mt-6">
+					
+                </div>
+            </div>
+
+        </div>
+      </main>
+
+      <footer class="border-t border-slate-200 mt-3 bg-white/50 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-6 py-8 text-center text-xs font-mono text-slate-500">
+          <a href="#" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
+        </div>
+      </footer>
+
+  </div>
+
+<script src="/legal/slugs.js"></script>
+<script src="/assets/yt-embed.js"></script>
+<script>
+    const SLUG_BY_ID = window.SLUG_BY_ID || {};
+    const wrapper = document.getElementById('page-wrapper');
+    const loader = document.getElementById('loader');
+    const main = document.getElementById('mainContent');
+    const urlParams = new URLSearchParams(window.location.search);
+    const queryId = urlParams.get('id');
+    const pathSlugMatch = window.location.pathname.match(/\/apps\/([^/]+)\/detail\.html$/);
+    const pathSlug = pathSlugMatch ? decodeURIComponent(pathSlugMatch[1]) : null;
+
+    const shouldRedirect = !pathSlug && queryId && SLUG_BY_ID[queryId];
+    if (shouldRedirect) {
+        const pending = sessionStorage.getItem('page-transition');
+        if (pending) sessionStorage.setItem('page-transition', pending);
+        window.location.replace(`/apps/${SLUG_BY_ID[queryId]}/detail.html`);
+    }
+
+    const navEntry = performance.getEntriesByType("navigation")[0];
+    const isReload = navEntry && navEntry.type === 'reload';
+
+    let transitionType = sessionStorage.getItem('page-transition');
+    if (isReload) {
+        transitionType = null;
+        sessionStorage.removeItem('page-transition');
+    }
+
+    if (!shouldRedirect) {
+        if (transitionType === 'forward') {
+            gsap.set(wrapper, { x: window.innerWidth * 0.5, opacity: 0 });
+        } else {
+            gsap.set(wrapper, { x: 0, opacity: 0 });
+        }
+    }
+
+    // --- BF Cache (for back button) ---
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            gsap.set(wrapper, { x: 0, opacity: 1, clearProps: "all" });
+            loader.style.display = 'none';
+            main.classList.remove('hidden');
+        }
+    });
+
+    const detectOS = () => {
+        const ua = navigator.userAgent.toLowerCase();
+        if (ua.includes('mac')) return 'mac';
+        if (/iphone|ipad|ipod/.test(ua)) return 'ios';
+        return 'other';
+    };
+    const currentOS = detectOS();
+
+    let appleIconIOS = "";
+    let appleIconMac = "";
+
+    const sliderContainer = document.getElementById('sliderContainer');
+    const screenPlaceholder = document.getElementById('screenPlaceholder');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dotsContainer');
+    
+    let allApps = [];
+    let currentAppName = '';
+    let currentSlides = [];
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    // --- init ---
+    async function initDetail() {
+        if (shouldRedirect) return;
+        if (!pathSlug && !queryId) { goBack(); return; }
+        try {
+            const response = await fetch(`/assets/apps.json?t=${new Date().getTime()}`);
+            if (!response.ok) throw new Error("Network error");
+            const data = await response.json();
+            
+            if (data.ui) {
+                if(data.ui.appleIconIOS) appleIconIOS = data.ui.appleIconIOS;
+                if(data.ui.appleIconMac) appleIconMac = data.ui.appleIconMac;
+            }
+
+            const appsList = Array.isArray(data) ? data : (data.apps || []);
+            allApps = appsList;
+            let app = pathSlug
+                ? appsList.find(a => a.slug === pathSlug)
+                : appsList.find(a => a.id === queryId);
+
+            if (!app) { goBack(); return; }
+
+            if (!pathSlug && app.slug) {
+                if (transitionType) sessionStorage.setItem('page-transition', transitionType);
+                window.location.replace(`/apps/${app.slug}/detail.html`);
+                return;
+            }
+
+            sessionStorage.removeItem('page-transition');
+            renderApp(app);
+
+        } catch (e) {
+            console.error(e);
+            loader.style.display = 'none';
+            main.classList.remove('hidden');
+            main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
+            gsap.to(wrapper, { opacity: 1 });
+        }
+    }
+
+    function renderApp(app) {
+        const safeName = encodeURIComponent(app.name);
+        
+        // --- 1. update page title dynamic (keep in sync with the prerendered <title> from scripts/build-legal.js)
+        document.title = app.promotional ? `${app.name} — ${app.promotional} | Wei Ai` : `${app.name} | Wei Ai Portfolio`;
+
+        const canonicalHref = `https://apps.h53d.xyz/apps/${app.slug}/detail.html`;
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+            canonical = document.createElement('link');
+            canonical.rel = 'canonical';
+            document.head.appendChild(canonical);
+        }
+        canonical.href = canonicalHref;
+
+        // --- 2. Meta Description ---
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+            metaDesc.setAttribute("content", app.metaDescription || `${app.name}: ${app.desc}. Built with local AI technology.`);
+        }
+
+        // --- 3. (SoftwareApplication Schema) ---
+        const schemaId = 'dynamic-schema';
+        let script = document.getElementById(schemaId);
+        if (!script) {
+            script = document.createElement('script');
+            script.id = schemaId;
+            script.type = 'application/ld+json';
+            document.head.appendChild(script);
+        }
+        
+        const schemaData = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": app.name,
+            "operatingSystem": app.operatingSystem || "iOS, iPadOS, macOS",
+            "applicationCategory": app.applicationCategory || "UtilitiesApplication",
+            "url": canonicalHref,
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "description": app.desc,
+            "author": app.author || { "@type": "Person", "name": "Wei Ai" }
+        };
+        if (app.links?.policy) schemaData.privacyPolicy = `https://apps.h53d.xyz${app.links.policy}`;
+        if (app.links && !app.links.ios && !app.links.macos) delete schemaData.offers;
+        if (app.links?.support) schemaData.softwareHelp = `https://apps.h53d.xyz${app.links.support}`;
+        script.text = JSON.stringify(schemaData);
+
+        //const safeName = encodeURIComponent(app.name);
+        //document.title = `${app.name} - Detail`;
+
+        applyPreviewShape(document.getElementById('detailPreviewSticky'), app.previewShape);
+
+        const crumb = document.getElementById('crumbName');
+        if (crumb) crumb.textContent = app.name;
+
+        // Related apps: prerendered by the build; fill in when opened via ?id=
+        const related = document.getElementById('relatedApps');
+        if (related && !related.children.length) {
+            allApps
+                .filter((other) => other.slug && other.slug !== app.slug)
+                .forEach((other) => {
+                    const link = document.createElement('a');
+                    link.href = `/apps/${other.slug}/detail.html`;
+                    link.className = 'px-3 py-1.5 rounded-full border border-slate-200 bg-white/60 text-xs text-slate-600 font-medium hover:border-blue-300 hover:text-blue-600 transition';
+                    link.textContent = other.name;
+                    related.appendChild(link);
+                });
+        }
+
+        currentAppName = app.name || '';
+        document.getElementById('detailTitle').textContent = app.name;
+        document.getElementById('detailDesc').textContent = app.desc;
+        document.getElementById('detailPromo').textContent = app.promotional || "FEATURED";
+
+        const iconPath = app.icon ? `/assets/${safeName}/${app.icon}` : null;
+        const iconDiv = document.getElementById('detailIcon');
+        if (iconPath) {
+            iconDiv.innerHTML = `<img src="${iconPath.replace(/\.(jpg|jpeg|png)$/i, '.webp')}" class="w-full h-full object-cover" alt="${app.name}" onerror="this.onerror=null;this.src='${iconPath}'">`;
+        } else {
+            iconDiv.innerHTML = `<div class="w-full h-full flex items-center justify-center text-2xl font-bold text-slate-500">${app.name.substring(0,2)}</div>`;
+        }
+
+        const linkEl = document.getElementById('detailLink');
+        const badgeEl = document.getElementById('appleBadgeIcon');
+        
+        let targetLink = `https://apps.apple.com/us/app/id${app.id}`;
+        let targetIcon = appleIconIOS;
+
+        if (app.links) {
+            if (currentOS === 'mac' && app.links.macos) {
+                targetLink = app.links.macos;
+                if(appleIconMac) targetIcon = appleIconMac;
+            } else if (currentOS === 'ios' && app.links.ios) {
+                targetLink = app.links.ios;
+            } else {
+                targetLink = app.links.ios || app.links.macos;
+            }
+        }
+        
+        if (linkEl) {
+            linkEl.hidden = !targetLink;
+            if (targetLink) linkEl.href = targetLink;
+            if (targetIcon && badgeEl) badgeEl.src = `/assets/${targetIcon}`;
+        }
+
+        const appStoreLink = document.getElementById('appStoreLink');
+		if (appStoreLink) {
+            appStoreLink.hidden = !targetLink;
+            if (targetLink) appStoreLink.href = targetLink;
+		}
+
+        const legalLinks = document.getElementById('legalLinks');
+        const policyLink = document.getElementById('policyLink');
+        const supportLink = document.getElementById('supportLink');
+        if (legalLinks && (app.links?.policy || app.links?.support)) {
+            legalLinks.classList.remove('hidden');
+            if (app.links.policy) {
+                policyLink.href = app.links.policy;
+                policyLink.classList.remove('hidden');
+            } else {
+                policyLink.classList.add('hidden');
+            }
+            if (app.links.support) {
+                supportLink.href = app.links.support;
+                supportLink.classList.remove('hidden');
+            } else {
+                supportLink.classList.add('hidden');
+            }
+        } else if (legalLinks) {
+            legalLinks.classList.add('hidden');
+        }
+
+        if (app.screenshots && Array.isArray(app.screenshots) && app.screenshots.length > 0) {
+            currentSlides = app.screenshots.map(s => `/assets/${safeName}/${s}`.replace(/\.(jpg|jpeg|png)$/i, '.webp'));
+        } else {
+            currentSlides = [];
+            H53D_PREVIEW.renderIcon(screenPlaceholder, app);
+        }
+        currentIndex = 0;
+        loadFirstSlide();
+        if (window.H53D_YT) {
+            H53D_YT.mountPreview(document.getElementById('ytShortSlot'), document.getElementById('ytWideSlot'), app.slug);
+        }
+
+        const featureGrid = document.getElementById('featureGrid');
+        featureGrid.innerHTML = '';
+        if (app.features && app.features.length > 0) {
+            app.features.forEach(feat => {
+                const div = document.createElement('div');
+                div.className = 'feature-card flex gap-3 items-start';
+                div.innerHTML = `
+                    <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <span class="text-sm text-slate-700 leading-relaxed">${feat}</span>
+                `;
+                featureGrid.appendChild(div);
+            });
+        } else {
+            featureGrid.innerHTML = '<div class="text-sm text-slate-500 italic">Features listing coming soon.</div>';
+        }
+
+        const kSection = document.getElementById('knowledgeSection');
+        if (app.knowledge && app.knowledge.title) {
+            document.getElementById('knowledgeTitle').textContent = app.knowledge.title;
+            document.getElementById('knowledgeContent').textContent = app.knowledge.content;
+            kSection.style.display = 'block';
+        } else {
+            kSection.style.display = 'none';
+        }
+
+        const audContainer = document.getElementById('audienceContainer');
+        audContainer.innerHTML = '';
+        if (app.audience && app.audience.length > 0) {
+            app.audience.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 bg-white border border-slate-200 rounded-full text-xs text-slate-600 font-medium';
+                span.textContent = tag;
+                audContainer.appendChild(span);
+            });
+        } else {
+            audContainer.innerHTML = '<span class="text-xs text-slate-500">General Audience</span>';
+        }
+
+        // --- 4. animation ---
+        document.getElementById('loader').style.display = 'none';
+        main.classList.remove('hidden');
+        
+        if (transitionType === 'forward') {
+            // Slide In
+            gsap.to(wrapper, { 
+                x: 0, 
+                opacity: 1, 
+                duration: 0.5, 
+                ease: "back.out(0.8)", 
+                clearProps: "transform"
+            });
+        } else {
+            // Fade In - for Refresh
+            gsap.to(wrapper, { 
+                opacity: 1, 
+                duration: 0.6, 
+                ease: "power2.out", 
+                clearProps: "all" 
+            });
+        }
+    }
+
+    // --- Slider Logic ---
+    function loadFirstSlide() {
+        sliderContainer.innerHTML = '';
+        if (currentSlides.length === 0) {
+            screenPlaceholder.style.display = 'flex';
+            updateControls();
+            return;
+        }
+        screenPlaceholder.style.display = 'none';
+        const img = document.createElement('img');
+        img.src = currentSlides[currentIndex];
+        img.alt = currentAppName ? currentAppName + ' app screenshot' : 'App screenshot';
+        img.onerror = function () { this.onerror=null;this.src=this.src.replace(/\.webp$/i,'.jpg'); };
+        img.className = "absolute top-0 left-0 w-full h-full object-cover";
+        sliderContainer.appendChild(img);
+        updateControls();
+    }
+
+    function transitionSlide(direction) {
+        if (isAnimating || currentSlides.length <= 1) return;
+        isAnimating = true;
+        const nextIndex = direction === 'next' ? (currentIndex + 1) % currentSlides.length : (currentIndex - 1 + currentSlides.length) % currentSlides.length;
+        const currentImg = sliderContainer.querySelector('img');
+        const nextImg = document.createElement('img');
+        nextImg.src = currentSlides[nextIndex];
+        nextImg.alt = currentAppName ? currentAppName + ' app screenshot' : 'App screenshot';
+        nextImg.onerror = function () { this.onerror=null;this.src=this.src.replace(/\.webp$/i,'.jpg'); };
+        nextImg.className = "absolute top-0 left-0 w-full h-full object-cover";
+        const startX = direction === 'next' ? '100%' : '-100%';
+        gsap.set(nextImg, { x: startX });
+        sliderContainer.appendChild(nextImg);
+        gsap.to(currentImg, { x: direction === 'next' ? '-100%' : '100%', duration: 0.4, ease: "power2.inOut" });
+        gsap.to(nextImg, { x: '0%', duration: 0.4, ease: "power2.inOut", onComplete: () => { if(currentImg) currentImg.remove(); currentIndex = nextIndex; isAnimating = false; updateControls(); } });
+    }
+
+    function jumpToSlide(targetIndex) {
+        if (isAnimating || targetIndex === currentIndex) return;
+        const direction = targetIndex > currentIndex ? 'next' : 'prev';
+        isAnimating = true;
+        const currentImg = sliderContainer.querySelector('img');
+        const nextImg = document.createElement('img');
+        nextImg.src = currentSlides[targetIndex];
+        nextImg.alt = currentAppName ? currentAppName + ' app screenshot' : 'App screenshot';
+        nextImg.onerror = function () { this.onerror=null;this.src=this.src.replace(/\.webp$/i,'.jpg'); };
+        nextImg.className = "absolute top-0 left-0 w-full h-full object-cover";
+        const startX = direction === 'next' ? '100%' : '-100%';
+        gsap.set(nextImg, { x: startX });
+        sliderContainer.appendChild(nextImg);
+        gsap.to(currentImg, { x: direction === 'next' ? '-100%' : '100%', duration: 0.4, ease: "power2.inOut" });
+        gsap.to(nextImg, { x: '0%', duration: 0.4, ease: "power2.inOut", onComplete: () => { if(currentImg) currentImg.remove(); currentIndex = targetIndex; isAnimating = false; updateControls(); } });
+    }
+
+    function updateControls() {
+        dotsContainer.innerHTML = '';
+        if (currentSlides.length <= 1) {
+            prevBtn.classList.remove('active');
+            nextBtn.classList.remove('active');
+        } else {
+            prevBtn.classList.add('active');
+            nextBtn.classList.add('active');
+            currentSlides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === currentIndex ? 'active' : ''}`;
+                dot.addEventListener('click', (e) => { e.stopPropagation(); jumpToSlide(i); });
+                dotsContainer.appendChild(dot);
+            });
+        }
+    }
+
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); transitionSlide('next'); });
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); transitionSlide('prev'); });
+    
+    function goBack(e) {
+        if(e) e.preventDefault();
+        sessionStorage.setItem('page-transition', 'back');
+        gsap.to('#page-wrapper', {
+            x: window.innerWidth * 0.5,
+            opacity: 0,
+            duration: 0.3,
+            ease: "power2.in",
+            onComplete: () => { window.location.href = '/index.html'; }
+        });
+    }
+
+    // On phones the preview column stacks below everything, which buries the
+    // videos. Move the video slots above the knowledge panel there, and put
+    // them back when the two-column desktop layout returns.
+    (function () {
+        const mq = window.matchMedia('(max-width: 1023px)');
+        const slots = ['ytShortSlot', 'ytWideSlot']
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+        const knowledge = document.getElementById('knowledgeSection');
+        if (!slots.length || !knowledge) return;
+
+        const home = slots.map((el) => ({ el, parent: el.parentNode, next: el.nextSibling }));
+        let host = null;
+
+        function apply() {
+            if (mq.matches) {
+                if (!host) {
+                    host = document.createElement('div');
+                    host.id = 'mobileVideos';
+                    host.className = 'space-y-4';
+                    knowledge.parentNode.insertBefore(host, knowledge);
+                }
+                slots.forEach((el) => host.appendChild(el));
+            } else if (host) {
+                home.forEach(({ el, parent, next }) => parent.insertBefore(el, next));
+                host.remove();
+                host = null;
+            }
+        }
+
+        apply();
+        mq.addEventListener('change', apply);
+        // yt-embed fills the slots asynchronously; re-run once it has mounted
+        window.addEventListener('load', apply);
+    })();
+
+    // Preview frames: phone by default; "mac" draws a MacBook bezel and base
+    // for plain Mac screenshots, "landscape" a bare 16:10 card for marketing
+    // images that already include their own device frame.
+    function applyPreviewShape(el, shape) {
+        if (!el) return;
+        if (shape === 'mac' || shape === 'landscape' || shape === 'icon') el.setAttribute('data-shape', shape);
+        else el.removeAttribute('data-shape');
+    }
+
+    // Hand scrolling over to the page once a panel hits its edge. Browsers
+    // latch a trackpad gesture to the panel, so native chaining never fires
+    // within the same gesture; forwarding the wheel delta fixes that.
+    ['detailInfoCol', 'detailPreviewSticky'].forEach(function (id) {
+        var panel = document.getElementById(id);
+        if (!panel) return;
+        panel.addEventListener('wheel', function (e) {
+            if (panel.scrollHeight <= panel.clientHeight + 1) return; // panel not scrollable: default page scroll
+            var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+            var atTop = panel.scrollTop <= 0 && dy < 0;
+            var atBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1 && dy > 0;
+            if (atTop || atBottom) {
+                e.preventDefault();
+                window.scrollBy(0, dy);
+            }
+        }, { passive: false });
+    });
+
+    document.getElementById('backBtn').addEventListener('click', goBack);
+    document.getElementById('footerHomeLink').addEventListener('click', goBack);
+
+    initDetail();
+</script>
+
+</body>
+</html>

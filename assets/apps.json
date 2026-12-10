@@ -107,6 +107,42 @@
       }
     },
     {
+      "id": "6844409363",
+      "name": "StressSim",
+      "slug": "stress-sim",
+      "desc": "Estimate how a solid part deforms under a static load. StressSim calculates displacement, stress and support reactions on your Mac, iPad or iPhone using linear elastic finite element analysis.",
+      "promotional": "Linear static structural analysis",
+      "metaDescription": "Estimate how a solid part deforms under a static load. StressSim calculates displacement, stress and support reactions on your Mac, iPad or iPhone using linear elastic finite element analysis.",
+      "operatingSystem": "macOS, iPadOS, iOS",
+      "icon": "icon.png",
+      "previewShape": "landscape",
+      "screenshots": [
+        "displacement-mac.jpg"
+      ],
+      "links": {
+        "overview": "/apps/stress-sim/",
+        "detail": "/apps/stress-sim/detail.html",
+        "policy": "/apps/stress-sim/policy.html",
+        "support": "/apps/stress-sim/support.html"
+      },
+      "features": [
+        "Explore four built-in examples, including a plain and a ribbed angle bracket under the same load.",
+        "On Mac, start with a supported closed, single-solid STEP model, supported STL geometry or a Gmsh 4.1 ASCII tetrahedral mesh. Check the length unit before defining the load case.",
+        "Set Young’s modulus and Poisson’s ratio, select the supported and loaded faces, and solve the static load case. Inspect displacement, von Mises stress and support reactions.",
+        "Compare two design versions under the same load case on Mac. On iPhone or iPad, run smaller supported cases in the foreground or open a saved result for offline review.",
+        "Examples and project saving are free. Analysis of your own models, Mac comparison reports, PNG sharing and .ssresult file exchange have separate unlocks. An active Pro subscription includes all four."
+      ],
+      "audience": [
+        "Engineering students",
+        "Mechanical designers",
+        "FEA educators"
+      ],
+      "knowledge": {
+        "title": "What can this result tell me?",
+        "content": "Use results for reference only. A completed solve does not establish a safe working load. Manufacturing, certification and safety decisions require independent engineering assessment and representative physical tests."
+      }
+    },
+    {
       "id": "6815480133",
       "name": "Local 3D Model Converter",
       "desc": "Convert 3D mesh models locally on iPhone, iPad, and Mac. Work with a single file, a batch, or an entire folder, and monitor folders on Mac for new or changed models. Geometry stays on your device, with no account or model uploads.",

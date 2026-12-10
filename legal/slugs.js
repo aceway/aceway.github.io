@@ -15,5 +15,6 @@ window.SLUG_BY_ID = {
   "6791591460": "step-reviewer",
   "6809827203": "baudhub",
   "6815480133": "local-3d-model-converter",
-  "6828496954": "nsflux"
+  "6828496954": "nsflux",
+  "6844409363": "stress-sim"
 };

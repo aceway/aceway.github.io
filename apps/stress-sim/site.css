@@ -1,0 +1,7 @@
+:root { --app-icon: url("/assets/StressSim/icon.webp"); }
+.product-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin-bottom: 24px; }
+.product-nav [aria-current] { font-weight: 700; }
+main > .group-card { margin: 0 0 18px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 18px; }
+.group-item p + p { margin-top: 12px; }

@@ -167,6 +167,15 @@
       "assetDir": "nsFlux",
       "icon": "icon.png",
       "listed": true
+    },
+    {
+      "slug": "stress-sim",
+      "name": "StressSim",
+      "id": "6844409363",
+      "source": "legal/sources/stress-sim",
+      "assetDir": "StressSim",
+      "icon": "icon.png",
+      "listed": true
     }
   ]
 }

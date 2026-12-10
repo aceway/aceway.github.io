@@ -25,6 +25,18 @@
       <priority>0.8</priority>
    </url>
    <url>
+      <loc>https://apps.h53d.xyz/apps/stress-sim/</loc>
+      <lastmod>2026-12-10</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://apps.h53d.xyz/apps/stress-sim/detail.html</loc>
+      <lastmod>2026-12-10</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
       <loc>https://apps.h53d.xyz/apps/local-3d-model-converter/detail.html</loc>
       <lastmod>2026-11-17</lastmod>
       <changefreq>monthly</changefreq>
@@ -315,6 +327,18 @@
    <url>
       <loc>https://apps.h53d.xyz/apps/nsflux/support.html</loc>
       <lastmod>2026-11-17</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://apps.h53d.xyz/apps/stress-sim/policy.html</loc>
+      <lastmod>2026-12-10</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+   </url>
+   <url>
+      <loc>https://apps.h53d.xyz/apps/stress-sim/support.html</loc>
+      <lastmod>2026-12-10</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
    </url>
