@@ -5,3 +5,7 @@ main > .group-card { margin: 0 0 18px; }
 figure img { display: block; width: 100%; height: auto; }
 figcaption { padding: 12px 18px; }
 .group-item p + p { margin-top: 12px; }
+.store-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 12px; }
+.store-qr { display: inline-flex; align-items: center; gap: 12px; }
+.store-qr img { flex: none; border-radius: 8px; }
+#ytOverview.yt-support-block { margin: 0.75rem auto 0; padding: 0; }

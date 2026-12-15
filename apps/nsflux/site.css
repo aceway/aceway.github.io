@@ -25,6 +25,8 @@
 .store-qr { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .store-qr img { flex: none; }
 .quick-answer p + p { margin-top: 12px; }
+#video.group-card { margin-bottom: 18px; }
+#ytOverview.yt-support-block { margin: 0.75rem auto 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   .page-shell { animation: none; }
 }

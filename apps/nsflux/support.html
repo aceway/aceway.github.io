@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- generated from legal/sources/nsflux/support.html sha256:9d34ad3c35ba32af3a0edd2f994864faa8bde49b59025d7f86b0bf54cf2d66d8 -->
+<!-- generated from legal/sources/nsflux/support.html sha256:13ff82826b273db41ce3b3b7caad26b12dff5ca9a8d5401bcad76299eac6a56e -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/legal/docs.css">
     <style>:root { --app-icon: url("/assets/nsFlux/icon.png"); }</style>
   <link rel="stylesheet" href="/apps/nsflux/site.css">
+    <link rel="stylesheet" href="/assets/yt-embed.css">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -73,7 +74,16 @@
         <p>Email <a href="mailto:iuway@foowei.com?subject=nsFlux%20support">iuway@foowei.com</a> or choose Email Feedback in the app. Include your device, operating system and app versions, case name, mesh setting, and the exact status or error message. A short description of what you expected and what happened is usually enough to start. Send files only if needed; remove confidential information first.</p>
       </section>
     </main>
-    <footer id="appBacklink" class="page-footer">
+    <div class="section-group yt-support" id="video">
+            <div class="group-card">
+                <section class="group-item">
+                    <div id="ytSupport"></div>
+                </section>
+            </div>
+        </div>
+        <script src="/assets/yt-embed.js"></script>
+        <script>if (window.H53D_YT) H53D_YT.mountSupport(document.getElementById('ytSupport'), "nsflux");</script>
+        <footer id="appBacklink" class="page-footer">
       <p>© 2026 foowei.com · <a href="/apps/nsflux/">nsFlux overview</a> · <a href="/">All apps</a></p>
     </footer>
   </div>

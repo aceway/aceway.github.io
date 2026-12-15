@@ -16,6 +16,7 @@
   <meta property="og:image" content="https://apps.h53d.xyz/assets/nsFlux/duct-slice-mac.webp">
   <link rel="stylesheet" href="/legal/docs.css">
   <link rel="stylesheet" href="/apps/nsflux/site.css">
+  <link rel="stylesheet" href="/assets/yt-embed.css">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -63,6 +64,10 @@
         <p>Start with a built-in case, set its conditions, generate a mesh, and solve locally. Each saved result keeps its original inputs. No account or cloud solver is required.</p>
         <p><a href="detail.html">Explore features and iPhone screenshots →</a></p>
       </section>
+      <section class="group-card group-item" id="video" hidden>
+        <h2 class="section-heading">Video previews</h2>
+        <div id="ytOverview"></div>
+      </section>
       <section class="group-card group-item">
         <h2 class="section-heading">Platforms and scope</h2>
         <p>Mac with Apple silicon and macOS 26 or later; iPhone with iOS 26 or later; iPad with iPadOS 26 or later. The app supports these three cases within defined parameter limits. It does not solve arbitrary imported geometry.</p>
@@ -77,5 +82,7 @@
       <p>© 2026 foowei.com · <a href="/apps/nsflux/">nsFlux overview</a> · <a href="/">All apps</a></p>
     </footer>
   </div>
+  <script src="/assets/yt-embed.js"></script>
+  <script>if (window.H53D_YT) H53D_YT.mountSupport(document.getElementById('ytOverview'), "nsflux");</script>
 </body>
 </html>

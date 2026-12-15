@@ -121,6 +121,8 @@
       ],
       "links": {
         "overview": "/apps/stress-sim/",
+        "ios": "https://apps.apple.com/us/app/stresssim-structural-fea/id6844409363?pt=129278145&ct=apps.h53d.xyz&mt=8",
+        "macos": "https://apps.apple.com/us/app/stresssim-structural-fea/id6844409363?platform=mac&pt=129278145&ct=apps.h53d.xyz&mt=8",
         "detail": "/apps/stress-sim/detail.html",
         "policy": "/apps/stress-sim/policy.html",
         "support": "/apps/stress-sim/support.html"

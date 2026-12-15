@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://apps.h53d.xyz/assets/StressSim/displacement-mac.jpg">
   <link rel="stylesheet" href="/legal/docs.css">
   <link rel="stylesheet" href="/apps/stress-sim/site.css">
+  <link rel="stylesheet" href="/assets/yt-embed.css">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -48,6 +49,23 @@
         <h2 class="section-heading">Review on iPad or iPhone</h2>
         <p>Open a saved result to inspect the field offline. Smaller supported models can also be solved in the foreground. For a larger case, transfer the editable .ssproject file to Mac.</p>
       </section>
+      <section class="group-card group-item" id="video" hidden>
+        <h2 class="section-heading">Video previews</h2>
+        <div id="ytOverview"></div>
+      </section>
+      <section class="group-card group-item">
+        <h2 class="section-heading">Download on the App Store</h2>
+        <p>Available for Mac, iPad and iPhone on the App Store.</p>
+        <div class="store-actions">
+          <a class="app-store-badge-link" href="https://apps.apple.com/us/app/stresssim-structural-fea/id6844409363?pt=129278145&amp;ct=apps.h53d.xyz&amp;mt=8" aria-label="Download StressSim on the App Store">
+            <img class="app-store-badge" src="/assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="120" height="40">
+          </a>
+          <a class="store-qr" href="/assets/qr/stress-sim.svg">
+            <img src="/assets/qr/stress-sim.svg" alt="QR code to install StressSim from the App Store" width="100" height="100">
+            <span>View full-size App Store QR code</span>
+          </a>
+        </div>
+      </section>
       <section class="group-card group-item">
         <h2 class="section-heading">Simulation results are for reference only</h2>
         <p>Use results for reference only. A completed solve does not establish a safe working load. Manufacturing, certification and safety decisions require independent engineering assessment and representative physical tests. <a href="policy.html#simulation-disclaimer">Read the simulation disclaimer</a>.</p>
@@ -55,5 +73,7 @@
     </main>
     <footer class="page-footer" id="appBacklink"><a href="/">All apps by Wei Ai</a></footer>
   </div>
+  <script src="/assets/yt-embed.js"></script>
+  <script>if (window.H53D_YT) H53D_YT.mountSupport(document.getElementById('ytOverview'), "stress-sim");</script>
 </body>
 </html>

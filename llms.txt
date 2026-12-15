@@ -32,6 +32,7 @@ Notes:
 ## App Store listings
 
 - [STEP Reviewer on the App Store](https://apps.apple.com/us/app/id6791591460?pt=129278145&ct=apps.h53d.xyz&mt=8): Official listing for iPhone, iPad, and Mac where available.
+- [StressSim on the App Store](https://apps.apple.com/us/app/stresssim-structural-fea/id6844409363?pt=129278145&ct=apps.h53d.xyz&mt=8): Official listing for iPhone, iPad, and Mac where available.
 - [Local 3D Model Converter on the App Store](https://apps.apple.com/us/app/id6815480133?ct=apps.h53d.xyz&mt=8): Official listing for iPhone, iPad, and Mac where available.
 - [JT File Viewer on the App Store](https://apps.apple.com/us/app/jt-file-viewer/id6786113990?pt=129278145&ct=apps.h53d.xyz&mt=8): Official listing for iPhone, iPad, and Mac where available.
 - [ForgeShape on the App Store](https://apps.apple.com/us/app/id6801400880?pt=129278145&ct=apps.h53d.xyz&mt=8): Official listing for iPhone, iPad, and Mac where available.
