@@ -18,7 +18,6 @@
   <script id="dynamic-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"nsFlux","operatingSystem":"macOS 26 or later (Apple silicon), iOS 26 or later, iPadOS 26 or later","applicationCategory":"UtilitiesApplication","url":"https://apps.h53d.xyz/apps/nsflux/detail.html","description":"Explore three classic fluid flows on Mac, iPhone, or iPad. Change a wall speed, follow vortices behind a cylinder, or move a slice through a square duct. Meshing and solving take place on your device.","author":{"@type":"Organization","name":"foowei.com"},"privacyPolicy":"https://apps.h53d.xyz/apps/nsflux/policy.html","softwareHelp":"https://apps.h53d.xyz/apps/nsflux/support.html"}</script>
   <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I solve flow around my own CAD model?","acceptedAnswer":{"@type":"Answer","text":"Not in the current version. Projects start from one of three built-in cases, each with a defined geometry and a supported range of inputs. We will consider adding support for importing your own CAD model and simulating flow around it in a future release."}},{"@type":"Question","name":"Why does the cylinder preview stay the same after an edit?","acceptedAnswer":{"@type":"Answer","text":"The bundled preview is a precomputed record. Create a cylinder project and run it to see the effect of supported changes. The 45 seconds shown are simulated time, not the time your device needs to solve."}},{"@type":"Question","name":"Can I use a completed simulation to set a production parameter?","acceptedAnswer":{"@type":"Answer","text":"No. Results are theoretical estimates for reference only. Numerical checks do not establish real-world performance. Compare predictions with physical tests under representative conditions; experimental findings take precedence."}},{"@type":"Question","name":"Which devices can run nsFlux?","acceptedAnswer":{"@type":"Answer","text":"Use a Mac with Apple silicon and macOS 26 or later, an iPhone with iOS 26 or later, or an iPad with iPadOS 26 or later. Available mesh settings and solve time depend on device resources."}}]}</script>
   <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps by Wei Ai","item":"https://apps.h53d.xyz/"},{"@type":"ListItem","position":2,"name":"nsFlux","item":"https://apps.h53d.xyz/apps/nsflux/detail.html"}]}</script>
-  <script id="video-schema" type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"nsFlux — Native Fluid Simulation for Mac | Now on the App Store","description":"Explore classic fluid flow cases on Mac: parallel-plate Couette shear flow, 3D square-duct flow, and 2D cylinder vortex shedding, simulated locally on device.","thumbnailUrl":"https://i.ytimg.com/vi/n5UfptnPFF8/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=n5UfptnPFF8","embedUrl":"https://www.youtube-nocookie.com/embed/n5UfptnPFF8","uploadDate":"2026-11-23T19:28:32-08:00"},{"@context":"https://schema.org","@type":"VideoObject","name":"nsFlux — Native Fluid Simulation for iPhone | Now on the App Store","description":"Native fluid simulation on iPhone: Couette shear flow, 3D square-duct flow, and 2D cylinder vortex shedding running locally on device.","thumbnailUrl":"https://i.ytimg.com/vi/8PQraujd2dM/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=8PQraujd2dM","embedUrl":"https://www.youtube-nocookie.com/embed/8PQraujd2dM","uploadDate":"2026-11-25T15:41:40-08:00"}]</script>
   <link rel="stylesheet" href="/assets/yt-embed.css" media="print" onload="this.media=&quot;all&quot;">
   <noscript><link rel="stylesheet" href="/assets/yt-embed.css"></noscript>
 
@@ -228,17 +227,17 @@
       <div class="blob blob-2"></div>
   </div>
 
-  <div id="page-wrapper" style="opacity: 0;">
+  <div id="page-wrapper">
 
       <header class="sticky top-0 z-50 glass-nav">
         <div class="max-w-6xl mx-auto px-6 py-1 flex items-center justify-between">
-          <a href="/index.html" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
+          <a href="/" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
             <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             <span class="font-mono text-sm font-bold tracking-wide">BACK</span>
           </a>
           <nav aria-label="Breadcrumb" class="hidden sm:block text-[11px] font-mono text-slate-500">
             <ol class="flex items-center gap-1.5">
-              <li><a href="/index.html" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
+              <li><a href="/" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
               <li aria-hidden="true" class="text-slate-500">/</li>
               <li id="crumbName" class="text-slate-600 font-semibold" aria-current="page">nsFlux</li>
             </ol>
@@ -246,14 +245,14 @@
         </div>
       </header>
 
-      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur">
+      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur" style="display: none;">
           <div class="text-center">
               <div class="spinner mb-4"></div>
               <div class="font-mono text-xs text-slate-500">INITIALIZING DATA...</div>
           </div>
       </div>
 
-      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow hidden">
+      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
@@ -393,7 +392,7 @@
                                 <div id="prevBtn" class="slider-btn left z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
                                 <div id="nextBtn" class="slider-btn right z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
                                 <div id="dotsContainer" class="slider-dots z-20"></div>
-                                <div id="screenPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
+                                <div id="screenPlaceholder" style="display: none;" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
                                     <span class="text-4xl mb-2">📱</span>
                                     <span class="text-sm font-mono">NO PREVIEW</span>
                                 </div>
@@ -414,7 +413,7 @@
 
       <footer class="border-t border-slate-200 mt-3 bg-white/50 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 py-8 text-center text-xs font-mono text-slate-500">
-          <a href="#" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
+          <a href="/" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
         </div>
       </footer>
 
@@ -448,10 +447,11 @@
         sessionStorage.removeItem('page-transition');
     }
 
+    const isPrerendered = !main.classList.contains('hidden');
     if (!shouldRedirect) {
         if (transitionType === 'forward') {
             gsap.set(wrapper, { x: window.innerWidth * 0.5, opacity: 0 });
-        } else {
+        } else if (!isPrerendered) {
             gsap.set(wrapper, { x: 0, opacity: 0 });
         }
     }
@@ -493,7 +493,7 @@
         if (shouldRedirect) return;
         if (!pathSlug && !queryId) { goBack(); return; }
         try {
-            const response = await fetch(`/assets/apps.json?t=${new Date().getTime()}`);
+            const response = await fetch('/assets/apps.json');
             if (!response.ok) throw new Error("Network error");
             const data = await response.json();
             
@@ -523,8 +523,10 @@
             console.error(e);
             loader.style.display = 'none';
             main.classList.remove('hidden');
-            main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
-            gsap.to(wrapper, { opacity: 1 });
+            if (!isPrerendered) {
+                main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
+            }
+            gsap.set(wrapper, { x: 0, opacity: 1, clearProps: "all" });
         }
     }
 
@@ -729,8 +731,8 @@
                 ease: "back.out(0.8)", 
                 clearProps: "transform"
             });
-        } else {
-            // Fade In - for Refresh
+        } else if (!isPrerendered) {
+            // Fade In - for dynamic ?id= load
             gsap.to(wrapper, { 
                 opacity: 1, 
                 duration: 0.6, 
@@ -820,7 +822,7 @@
             opacity: 0,
             duration: 0.3,
             ease: "power2.in",
-            onComplete: () => { window.location.href = '/index.html'; }
+            onComplete: () => { window.location.href = '/'; }
         });
     }
 

@@ -19,7 +19,6 @@
   <script id="dynamic-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SheetCollector","operatingSystem":"iOS, iPadOS, macOS","applicationCategory":"UtilitiesApplication","url":"https://apps.h53d.xyz/apps/sheetcollector/detail.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Easily import tables from various files and images. Keep everything organized and export anytime. Generate polished PDF or JPEG documents with your own style.","author":{"@type":"Person","name":"Wei Ai"},"privacyPolicy":"https://apps.h53d.xyz/apps/sheetcollector/policy.html","softwareHelp":"https://apps.h53d.xyz/apps/sheetcollector/support.html"}</script>
   <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can SheetCollector import tables from?","acceptedAnswer":{"@type":"Answer","text":"From CSV, XLSX, ODS, TSV, and UTF-8 JSON files; from MySQL, MariaDB, PostgreSQL, and SQLite3 databases; from PNG, HEIC, JPG, BMP, TIFF, and WebP images; and from your device camera."}},{"@type":"Question","name":"How does scanning a printed table work?","acceptedAnswer":{"@type":"Answer","text":"The app uses the Vision framework to detect the four corners of a document in real time, then applies a homographic transformation to correct the perspective so the scan looks flatbed-scanned."}},{"@type":"Question","name":"What export formats and options are supported?","acceptedAnswer":{"@type":"Answer","text":"Filtered data can be exported by row or column as CSV, PDF, or JPEG, with A0–A5 sizes, portrait or landscape, and long-page JPEG output. Exports can carry your logo and a private statement."}},{"@type":"Question","name":"Can I protect an exported PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Exported PDFs support tiered protection, with a read password and an edit password set separately."}}]}</script>
   <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps by Wei Ai","item":"https://apps.h53d.xyz/"},{"@type":"ListItem","position":2,"name":"SheetCollector","item":"https://apps.h53d.xyz/apps/sheetcollector/detail.html"}]}</script>
-  <script id="video-schema" type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"SheetCollector - Simple spreadsheet collection tool","description":"SheetCollector spreadsheet collection","thumbnailUrl":"https://i.ytimg.com/vi/AjaCa2Xm8xk/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=AjaCa2Xm8xk","embedUrl":"https://www.youtube-nocookie.com/embed/AjaCa2Xm8xk","uploadDate":"2025-07-13T01:36:16-07:00"}]</script>
   <link rel="stylesheet" href="/assets/yt-embed.css" media="print" onload="this.media=&quot;all&quot;">
   <noscript><link rel="stylesheet" href="/assets/yt-embed.css"></noscript>
 
@@ -229,17 +228,17 @@
       <div class="blob blob-2"></div>
   </div>
 
-  <div id="page-wrapper" style="opacity: 0;">
+  <div id="page-wrapper">
 
       <header class="sticky top-0 z-50 glass-nav">
         <div class="max-w-6xl mx-auto px-6 py-1 flex items-center justify-between">
-          <a href="/index.html" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
+          <a href="/" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
             <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             <span class="font-mono text-sm font-bold tracking-wide">BACK</span>
           </a>
           <nav aria-label="Breadcrumb" class="hidden sm:block text-[11px] font-mono text-slate-500">
             <ol class="flex items-center gap-1.5">
-              <li><a href="/index.html" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
+              <li><a href="/" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
               <li aria-hidden="true" class="text-slate-500">/</li>
               <li id="crumbName" class="text-slate-600 font-semibold" aria-current="page">SheetCollector</li>
             </ol>
@@ -247,14 +246,14 @@
         </div>
       </header>
 
-      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur">
+      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur" style="display: none;">
           <div class="text-center">
               <div class="spinner mb-4"></div>
               <div class="font-mono text-xs text-slate-500">INITIALIZING DATA...</div>
           </div>
       </div>
 
-      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow hidden">
+      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
@@ -421,7 +420,7 @@
                                 <div id="prevBtn" class="slider-btn left z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
                                 <div id="nextBtn" class="slider-btn right z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
                                 <div id="dotsContainer" class="slider-dots z-20"></div>
-                                <div id="screenPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
+                                <div id="screenPlaceholder" style="display: none;" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
                                     <span class="text-4xl mb-2">📱</span>
                                     <span class="text-sm font-mono">NO PREVIEW</span>
                                 </div>
@@ -444,7 +443,7 @@
 
       <footer class="border-t border-slate-200 mt-3 bg-white/50 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 py-8 text-center text-xs font-mono text-slate-500">
-          <a href="#" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
+          <a href="/" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
         </div>
       </footer>
 
@@ -478,10 +477,11 @@
         sessionStorage.removeItem('page-transition');
     }
 
+    const isPrerendered = !main.classList.contains('hidden');
     if (!shouldRedirect) {
         if (transitionType === 'forward') {
             gsap.set(wrapper, { x: window.innerWidth * 0.5, opacity: 0 });
-        } else {
+        } else if (!isPrerendered) {
             gsap.set(wrapper, { x: 0, opacity: 0 });
         }
     }
@@ -523,7 +523,7 @@
         if (shouldRedirect) return;
         if (!pathSlug && !queryId) { goBack(); return; }
         try {
-            const response = await fetch(`/assets/apps.json?t=${new Date().getTime()}`);
+            const response = await fetch('/assets/apps.json');
             if (!response.ok) throw new Error("Network error");
             const data = await response.json();
             
@@ -553,8 +553,10 @@
             console.error(e);
             loader.style.display = 'none';
             main.classList.remove('hidden');
-            main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
-            gsap.to(wrapper, { opacity: 1 });
+            if (!isPrerendered) {
+                main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
+            }
+            gsap.set(wrapper, { x: 0, opacity: 1, clearProps: "all" });
         }
     }
 
@@ -759,8 +761,8 @@
                 ease: "back.out(0.8)", 
                 clearProps: "transform"
             });
-        } else {
-            // Fade In - for Refresh
+        } else if (!isPrerendered) {
+            // Fade In - for dynamic ?id= load
             gsap.to(wrapper, { 
                 opacity: 1, 
                 duration: 0.6, 
@@ -850,7 +852,7 @@
             opacity: 0,
             duration: 0.3,
             ease: "power2.in",
-            onComplete: () => { window.location.href = '/index.html'; }
+            onComplete: () => { window.location.href = '/'; }
         });
     }
 

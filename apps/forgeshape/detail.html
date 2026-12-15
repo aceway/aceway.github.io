@@ -19,7 +19,6 @@
   <script id="dynamic-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ForgeShape","operatingSystem":"iOS, iPadOS, macOS","applicationCategory":"UtilitiesApplication","url":"https://apps.h53d.xyz/apps/forgeshape/detail.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"ForgeShape opens STL, STEP, IGES, OBJ, GLB, and 3MF models on your device, finds what blocks printing — open edges, wrong normals, thin walls, overhangs — repairs it, and exports STL or 3MF for your slicer. It also converts between CAD and mesh formats. Nothing is ever uploaded.","author":{"@type":"Person","name":"Wei Ai"},"privacyPolicy":"https://apps.h53d.xyz/apps/forgeshape/policy.html","softwareHelp":"https://apps.h53d.xyz/apps/forgeshape/support.html"}</script>
   <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which 3D file formats does ForgeShape open?","acceptedAnswer":{"@type":"Answer","text":"ForgeShape imports STEP, IGES, STL, OBJ, binary GLB, and 3MF models, and parses all of them on device."}},{"@type":"Question","name":"What problems can ForgeShape find and repair before 3D printing?","acceptedAnswer":{"@type":"Answer","text":"It detects open edges, non-manifold edges, self-intersection, inverted normals, thin walls, overhangs, units, and size, then offers guided repairs: weld and stitch, fix orientation, remove duplicates, and fill small holes. Every repair can be previewed before and after, and is applied only when you confirm."}},{"@type":"Question","name":"Can ForgeShape convert a mesh back into CAD geometry?","acceptedAnswer":{"@type":"Answer","text":"Yes. Optional Reverse to CAD turns recognized planar and cylindrical faces into analytic geometry in a STEP export. ForgeShape can also export STL or 3MF for a slicer, or OBJ, GLB, STL, 3MF, and STEP for conversion."}},{"@type":"Question","name":"Are my models uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. There are no ads, accounts, or model uploads — the work stays on your device. ForgeShape is not a slicer and does not generate G-code."}}]}</script>
   <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps by Wei Ai","item":"https://apps.h53d.xyz/"},{"@type":"ListItem","position":2,"name":"ForgeShape","item":"https://apps.h53d.xyz/apps/forgeshape/detail.html"}]}</script>
-  <script id="video-schema" type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"ForgeShape for Mac — Check a 3D model before you slice it (open edges, overhangs, wall thickness)","description":"ForgeShape Mac 3D print check open edges overhangs wall thickness STL 3MF STEP OBJ","thumbnailUrl":"https://i.ytimg.com/vi/wpQgoCm6A5E/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=wpQgoCm6A5E","embedUrl":"https://www.youtube-nocookie.com/embed/wpQgoCm6A5E","uploadDate":"2026-09-04T16:55:13-07:00"},{"@context":"https://schema.org","@type":"VideoObject","name":"Print failed? ForgeShape checks #3DBenchy in seconds","description":"ForgeShape 3DBenchy printability check open edges self-intersection repair preview","thumbnailUrl":"https://i.ytimg.com/vi/1s625KjHe14/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=1s625KjHe14","embedUrl":"https://www.youtube-nocookie.com/embed/1s625KjHe14","uploadDate":"2026-09-04T01:27:06-07:00"}]</script>
   <link rel="stylesheet" href="/assets/yt-embed.css" media="print" onload="this.media=&quot;all&quot;">
   <noscript><link rel="stylesheet" href="/assets/yt-embed.css"></noscript>
 
@@ -229,17 +228,17 @@
       <div class="blob blob-2"></div>
   </div>
 
-  <div id="page-wrapper" style="opacity: 0;">
+  <div id="page-wrapper">
 
       <header class="sticky top-0 z-50 glass-nav">
         <div class="max-w-6xl mx-auto px-6 py-1 flex items-center justify-between">
-          <a href="/index.html" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
+          <a href="/" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
             <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             <span class="font-mono text-sm font-bold tracking-wide">BACK</span>
           </a>
           <nav aria-label="Breadcrumb" class="hidden sm:block text-[11px] font-mono text-slate-500">
             <ol class="flex items-center gap-1.5">
-              <li><a href="/index.html" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
+              <li><a href="/" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
               <li aria-hidden="true" class="text-slate-500">/</li>
               <li id="crumbName" class="text-slate-600 font-semibold" aria-current="page">ForgeShape</li>
             </ol>
@@ -247,14 +246,14 @@
         </div>
       </header>
 
-      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur">
+      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur" style="display: none;">
           <div class="text-center">
               <div class="spinner mb-4"></div>
               <div class="font-mono text-xs text-slate-500">INITIALIZING DATA...</div>
           </div>
       </div>
 
-      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow hidden">
+      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
@@ -427,7 +426,7 @@
                                 <div id="prevBtn" class="slider-btn left z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
                                 <div id="nextBtn" class="slider-btn right z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
                                 <div id="dotsContainer" class="slider-dots z-20"></div>
-                                <div id="screenPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
+                                <div id="screenPlaceholder" style="display: none;" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
                                     <span class="text-4xl mb-2">📱</span>
                                     <span class="text-sm font-mono">NO PREVIEW</span>
                                 </div>
@@ -450,7 +449,7 @@
 
       <footer class="border-t border-slate-200 mt-3 bg-white/50 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 py-8 text-center text-xs font-mono text-slate-500">
-          <a href="#" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
+          <a href="/" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
         </div>
       </footer>
 
@@ -484,10 +483,11 @@
         sessionStorage.removeItem('page-transition');
     }
 
+    const isPrerendered = !main.classList.contains('hidden');
     if (!shouldRedirect) {
         if (transitionType === 'forward') {
             gsap.set(wrapper, { x: window.innerWidth * 0.5, opacity: 0 });
-        } else {
+        } else if (!isPrerendered) {
             gsap.set(wrapper, { x: 0, opacity: 0 });
         }
     }
@@ -529,7 +529,7 @@
         if (shouldRedirect) return;
         if (!pathSlug && !queryId) { goBack(); return; }
         try {
-            const response = await fetch(`/assets/apps.json?t=${new Date().getTime()}`);
+            const response = await fetch('/assets/apps.json');
             if (!response.ok) throw new Error("Network error");
             const data = await response.json();
             
@@ -559,8 +559,10 @@
             console.error(e);
             loader.style.display = 'none';
             main.classList.remove('hidden');
-            main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
-            gsap.to(wrapper, { opacity: 1 });
+            if (!isPrerendered) {
+                main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
+            }
+            gsap.set(wrapper, { x: 0, opacity: 1, clearProps: "all" });
         }
     }
 
@@ -765,8 +767,8 @@
                 ease: "back.out(0.8)", 
                 clearProps: "transform"
             });
-        } else {
-            // Fade In - for Refresh
+        } else if (!isPrerendered) {
+            // Fade In - for dynamic ?id= load
             gsap.to(wrapper, { 
                 opacity: 1, 
                 duration: 0.6, 
@@ -856,7 +858,7 @@
             opacity: 0,
             duration: 0.3,
             ease: "power2.in",
-            onComplete: () => { window.location.href = '/index.html'; }
+            onComplete: () => { window.location.href = '/'; }
         });
     }
 

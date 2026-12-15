@@ -27,5 +27,5 @@ const entries = pages.map(([url, frequency, priority]) => {
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}
-</urlset>`);
+</urlset>\n`);
 fs.writeFileSync(path.join(root, 'sitemap.txt'), pages.map(([url]) => domain + url).join('\n') + '\n');

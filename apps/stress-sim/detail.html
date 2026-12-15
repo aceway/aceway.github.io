@@ -18,7 +18,6 @@
   <link rel="apple-touch-icon" href="/assets/StressSim/icon.png">
   <script id="dynamic-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StressSim","operatingSystem":"macOS, iPadOS, iOS","applicationCategory":"UtilitiesApplication","url":"https://apps.h53d.xyz/apps/stress-sim/detail.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate how a solid part deforms under a static load. StressSim calculates displacement, stress and support reactions on your Mac, iPad or iPhone using linear elastic finite element analysis.","author":{"@type":"Person","name":"Wei Ai"},"privacyPolicy":"https://apps.h53d.xyz/apps/stress-sim/policy.html","softwareHelp":"https://apps.h53d.xyz/apps/stress-sim/support.html"}</script>
   <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps by Wei Ai","item":"https://apps.h53d.xyz/"},{"@type":"ListItem","position":2,"name":"StressSim","item":"https://apps.h53d.xyz/apps/stress-sim/detail.html"}]}</script>
-  <script id="video-schema" type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"StressSim: Real 3D Structural FEA on iPhone, iPad & Mac (Native STEP to Stress Map)","description":"Import native STEP CAD models, generate 3D tetrahedral meshes, pick support and load faces, and solve linear static FEA locally on iPhone, iPad, and Mac.","thumbnailUrl":"https://i.ytimg.com/vi/ZbWCmsptKns/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=ZbWCmsptKns","embedUrl":"https://www.youtube-nocookie.com/embed/ZbWCmsptKns","uploadDate":"2026-12-12T17:31:02-08:00"},{"@context":"https://schema.org","@type":"VideoObject","name":"(1) From STEP CAD to 3D Stress Analysis — Directly on iPhone!","description":"StressSim 50s walkthrough on iPhone: verify a 117-face STEP model, generate a Tet4 volume mesh, pick support and load faces in 3D, solve linear static FEA locally, and inspect 10x–100x bending deformation.","thumbnailUrl":"https://i.ytimg.com/vi/_CP8wVcYIYc/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=_CP8wVcYIYc","embedUrl":"https://www.youtube-nocookie.com/embed/_CP8wVcYIYc","uploadDate":"2026-12-12T17:35:42-08:00"},{"@context":"https://schema.org","@type":"VideoObject","name":"(2) StressSim: Real 3D Structural FEA on iPhone","description":"Pick boundary conditions on a 117-face STEP bracket directly on iPhone: preview CAD surfaces in 3D, assign support and load faces, and solve static equilibrium locally with no cloud upload.","thumbnailUrl":"https://i.ytimg.com/vi/7LP3qottW88/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=7LP3qottW88","embedUrl":"https://www.youtube-nocookie.com/embed/7LP3qottW88","uploadDate":"2026-12-13T19:30:02-08:00"},{"@context":"https://schema.org","@type":"VideoObject","name":"(3) StressSim: Real 3D Structural FEA on iPhone","description":"Inspect structural von Mises stress peaks and 1x–100x exaggerated bending modes in Metal 3D on iPhone, toggle mesh lines, export PNG snapshots, and explore built-in examples.","thumbnailUrl":"https://i.ytimg.com/vi/bZkUKCVTrTA/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=bZkUKCVTrTA","embedUrl":"https://www.youtube-nocookie.com/embed/bZkUKCVTrTA","uploadDate":"2026-12-14T22:26:09-08:00"}]</script>
   <link rel="stylesheet" href="/assets/yt-embed.css" media="print" onload="this.media=&quot;all&quot;">
   <noscript><link rel="stylesheet" href="/assets/yt-embed.css"></noscript>
 
@@ -228,17 +227,17 @@
       <div class="blob blob-2"></div>
   </div>
 
-  <div id="page-wrapper" style="opacity: 0;">
+  <div id="page-wrapper">
 
       <header class="sticky top-0 z-50 glass-nav">
         <div class="max-w-6xl mx-auto px-6 py-1 flex items-center justify-between">
-          <a href="/index.html" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
+          <a href="/" id="backBtn" class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
             <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             <span class="font-mono text-sm font-bold tracking-wide">BACK</span>
           </a>
           <nav aria-label="Breadcrumb" class="hidden sm:block text-[11px] font-mono text-slate-500">
             <ol class="flex items-center gap-1.5">
-              <li><a href="/index.html" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
+              <li><a href="/" class="hover:text-blue-600 transition-colors">Apps by Wei Ai</a></li>
               <li aria-hidden="true" class="text-slate-500">/</li>
               <li id="crumbName" class="text-slate-600 font-semibold" aria-current="page">StressSim</li>
             </ol>
@@ -246,14 +245,14 @@
         </div>
       </header>
 
-      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur">
+      <div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur" style="display: none;">
           <div class="text-center">
               <div class="spinner mb-4"></div>
               <div class="font-mono text-xs text-slate-500">INITIALIZING DATA...</div>
           </div>
       </div>
 
-      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow hidden">
+      <main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
@@ -374,7 +373,7 @@
                                 <div id="prevBtn" class="slider-btn left z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
                                 <div id="nextBtn" class="slider-btn right z-20"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
                                 <div id="dotsContainer" class="slider-dots z-20"></div>
-                                <div id="screenPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
+                                <div id="screenPlaceholder" style="display: none;" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center pointer-events-none z-10">
                                     <span class="text-4xl mb-2">📱</span>
                                     <span class="text-sm font-mono">NO PREVIEW</span>
                                 </div>
@@ -397,7 +396,7 @@
 
       <footer class="border-t border-slate-200 mt-3 bg-white/50 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 py-8 text-center text-xs font-mono text-slate-500">
-          <a href="#" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
+          <a href="/" id="footerHomeLink" class="hover:text-blue-500 transition-colors">HOME</a> © 2025-2026 WEI AI
         </div>
       </footer>
 
@@ -431,10 +430,11 @@
         sessionStorage.removeItem('page-transition');
     }
 
+    const isPrerendered = !main.classList.contains('hidden');
     if (!shouldRedirect) {
         if (transitionType === 'forward') {
             gsap.set(wrapper, { x: window.innerWidth * 0.5, opacity: 0 });
-        } else {
+        } else if (!isPrerendered) {
             gsap.set(wrapper, { x: 0, opacity: 0 });
         }
     }
@@ -476,7 +476,7 @@
         if (shouldRedirect) return;
         if (!pathSlug && !queryId) { goBack(); return; }
         try {
-            const response = await fetch(`/assets/apps.json?t=${new Date().getTime()}`);
+            const response = await fetch('/assets/apps.json');
             if (!response.ok) throw new Error("Network error");
             const data = await response.json();
             
@@ -506,8 +506,10 @@
             console.error(e);
             loader.style.display = 'none';
             main.classList.remove('hidden');
-            main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
-            gsap.to(wrapper, { opacity: 1 });
+            if (!isPrerendered) {
+                main.innerHTML = `<div class="text-center py-20 text-red-500 font-mono">ERROR: ${e.message}</div>`;
+            }
+            gsap.set(wrapper, { x: 0, opacity: 1, clearProps: "all" });
         }
     }
 
@@ -712,8 +714,8 @@
                 ease: "back.out(0.8)", 
                 clearProps: "transform"
             });
-        } else {
-            // Fade In - for Refresh
+        } else if (!isPrerendered) {
+            // Fade In - for dynamic ?id= load
             gsap.to(wrapper, { 
                 opacity: 1, 
                 duration: 0.6, 
@@ -803,7 +805,7 @@
             opacity: 0,
             duration: 0.3,
             ease: "power2.in",
-            onComplete: () => { window.location.href = '/index.html'; }
+            onComplete: () => { window.location.href = '/'; }
         });
     }
 

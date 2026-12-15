@@ -340,27 +340,6 @@ function videosOf(slug) {
   return (ytData.videos || []).filter((v) => v.slug === slug);
 }
 
-// VideoObject entries for the app's matched YouTube videos (landscape first,
-// capped so video-heavy apps don't bloat the page head).
-function videoSchema(slug) {
-  const vids = videosOf(slug);
-  if (vids.length === 0) return null;
-  const picked = [...vids.filter((v) => !v.short), ...vids.filter((v) => v.short)].slice(0, 8);
-  return picked.map((v) => {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'VideoObject',
-      name: v.title,
-      description: v.description || v.title,
-      thumbnailUrl: v.thumb,
-      contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`
-    };
-    if (v.uploadDate) schema.uploadDate = v.uploadDate;
-    return schema;
-  });
-}
-
 // Bake each app's metadata and visible content into its detail page so
 // crawlers that do not execute JavaScript (most AI/LLM crawlers) can read it.
 // The runtime JS re-renders the same data from apps.json, so behavior is unchanged.
@@ -407,13 +386,17 @@ function prerenderDetail(template, app, ui, allApps) {
       ]
     })}</script>`
   ];
-  const videos = videoSchema(app.slug);
-  if (videos) {
-    headExtras.push(`<script id="video-schema" type="application/ld+json">${JSON.stringify(videos)}</script>`);
-  }
   html = html.replace(/(<meta name="twitter:image"[^>]*>)/, `$1\n  ${headExtras.filter(Boolean).join('\n  ')}`);
 
   // --- visible content (runtime JS overwrites these nodes with the same data) ---
+  html = html.replace(
+    '<div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur">',
+    '<div id="loader" class="fixed inset-0 flex items-center justify-center z-40 bg-slate-50/80 backdrop-blur" style="display: none;">'
+  );
+  html = html.replace(
+    '<main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow hidden">',
+    '<main id="mainContent" class="px-6 pt-5 pb-3 max-w-6xl mx-auto flex-grow">'
+  );
   html = fillById(html, /<h1 id="detailTitle"[^>]*>/, escapeHtml(name));
   html = fillById(html, /<p id="detailDesc"[^>]*>/, escapeHtml(app.desc));
   html = fillById(html, /<div id="detailPromo"[^>]*>/, escapeHtml(app.promotional || 'FEATURED'));
@@ -523,6 +506,7 @@ function prerenderDetail(template, app, ui, allApps) {
       /<div id="sliderContainer"[^>]*>/,
       `<picture><source srcset="${webpOf(assetBase + '/' + app.screenshots[0])}" type="image/webp"><img src="${assetBase}/${app.screenshots[0]}" alt="${escapeHtml(name)} screenshot" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:15;"></picture>`
     );
+    html = html.replace('<div id="screenPlaceholder"', '<div id="screenPlaceholder" style="display: none;"');
   } else {
     const preview = [
       app.icon ? `<img class="preview-app-icon" src="${assetBase}/${app.icon}" alt="" width="112" height="112">` : '',
